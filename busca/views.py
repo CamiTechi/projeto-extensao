@@ -48,10 +48,10 @@ def resumo(request):
 # Dados fictícios só para dar vida ao mockup do mapa (US10-US15 entram na Sprint 2
 # com geolocalização, distância e resultados reais).
 PONTOS_MOCK = [
-    {"nome": "Ecoponto Vila Verde", "endereco": "Av. das Flores, 120 - Centro",
-     "horario": "Seg. a sáb., 8h às 18h", "distancia": "1,2 km", "categorias": "Vidro, PET, Alumínio"},
-    {"nome": "Coleta Eletrô Recicla", "endereco": "Rua dos Ipês, 45 - Jardim Primavera",
-     "horario": "Seg. a sex., 9h às 17h", "distancia": "2,8 km", "categorias": "Lixo Eletrônico, Pilhas e Baterias"},
+    {"nome": "Ecodescarte Reciclagem de Eletrônicos", "endereço": "Av. Des. Antônio Quirino de Araújo, 1000 - Poção",
+     "horario": "Seg. a sáb., 8h às 18h", "distancia": "1,2 km", "categorias": "Eletrônicos, Pilhas e Baterias"},
+    {"nome": "Eco Ambiental", "endereço": "MT-010 (Km 07, Zona Rural)",
+     "horario": "Seg. a sex., 9h às 17h", "distancia": "2,8 km", "categorias": "Construção e demolição"},
 ]
 
 
