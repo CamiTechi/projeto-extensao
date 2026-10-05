@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Pontos de coleta{% endblock %}
+{% block conteudo %}
+<h1>Encontrar ponto de coleta</h1>
+<p class="texto-suave">Escolha o que você quer descartar e informe onde você está.</p>
+
+<form method="post" class="formulario cartao" id="form-busca" data-url-materiais="{% url 'residuos:materiais' 0 %}">
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+    <ul class="erros">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <div class="campo">
+    <label for="{{ form.categoria.id_for_label }}">{{ form.categoria.label }}</label>
+    {{ form.categoria }}
+    {{ form.categoria.errors }}
+  </div>
+  <div class="campo">
+    <label for="{{ form.material.id_for_label }}">{{ form.material.label }}</label>
+    {{ form.material }}
+    {{ form.material.errors }}
+  </div>
+
+  <fieldset class="campo">
+    <legend>Sua localização</legend>
+    <button type="button" class="botao botao--secundario" id="btn-localizacao">📍 Usar minha localização atual</button>
+    <p id="status-localizacao" class="ajuda" role="status"></p>
+    {{ form.latitude }}{{ form.longitude }}
+    <p class="ajuda">ou</p>
+    <label for="{{ form.cep.id_for_label }}">{{ form.cep.label }}</label>
+    <input type="text" name="cep" id="{{ form.cep.id_for_label }}" maxlength="9" inputmode="numeric"
+           placeholder="00000-000" value="{{ form.cep.value|default_if_none:'' }}">
+    {{ form.cep.errors }}
+  </fieldset>
+
+  <button type="submit" class="botao">Buscar</button>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/busca.js' %}"></script>{% endblock %}

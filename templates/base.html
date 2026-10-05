@@ -1,0 +1,114 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}EcoDescarte{% endblock %} · DescarteAqui</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo__conteudo">
+      <a class="marca" href="{% url 'core:home' %}">♻ DescarteAqui</a>
+      <nav aria-label="Navegação principal">
+        <ul class="menu">
+          <li><a href="{% url 'core:home' %}">Início</a></li>
+          <span class="divider">|</span>
+          <li><a href="{% url 'busca:mapa' %}">Mapa</a></li>
+          <span class="divider">|</span>
+          <li><a href="{% url 'informativo:sobre' %}">Sobre Nós</a></li>
+          <span class="divider">|</span>
+          <li><a href="{% url 'informativo:como_descartar' %}">Descarte</a></li>
+          <span class="divider">|</span>
+          <li><a href="{% url 'informativo:cuidados' %}">Cuidados</a></li>
+          <span class="divider">|</span>
+          <li><a href="{% url 'informativo:impactos' %}">Impactos</a></li>
+          <span class="divider">|</span>
+          <li><a href="{% url 'informativo:sustentabilidade' %}">Sustentabilidade</a></li>
+          <span class="divider">|</span>
+          <li><a href="{% url 'core:contato' %}">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="conta">
+        {% if user.is_authenticated %}
+          <div class="menu-usuario">
+            <button type="button" class="avatar-botao" id="botao-menu-usuario" aria-haspopup="true" aria-expanded="false">👤</button>
+            <ul class="menu-usuario__lista" id="lista-menu-usuario">
+              <li><a href="{% url 'contas:visao_geral' %}">Perfil</a></li>
+              <li><a href="{% url 'contas:minhas_avaliacoes' %}">Minhas avaliações</a></li>
+              <li><a href="{% url 'contas:editar_perfil' %}">Editar perfil</a></li>
+              <li><a href="{% url 'contas:locais_favoritos' %}">Locais favoritos</a></li>
+              <li>
+                <form method="post" action="{% url 'contas:logout' %}" class="form-inline">
+                  {% csrf_token %}
+                  <button type="submit" class="menu-usuario__sair">Sair</button>
+                </form>
+              </li>
+            </ul>
+          </div>
+        {% else %}
+          <a href="{% url 'contas:login' %}">Entrar</a>
+          <a class="botao" href="{% url 'contas:cadastro' %}">Criar conta</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% if messages %}
+      <ul class="mensagens">
+        {% for m in messages %}<li class="mensagem mensagem--{{ m.tags }}">{{ m }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <a class="chat-flutuante" href="{% url 'assistente:chat' %}" aria-label="Abrir o assistente de descarte">💬 Precisa de ajuda?</a>
+
+  <footer class="rodape">
+    <div class="container rodape__grade">
+      <div>
+        <p class="rodape__marca">♻ DescarteAqui</p>
+        <p>Conectando você aos pontos de coleta e promovendo um futuro mais sustentável.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="{% url 'core:home' %}">Início</a></li>
+          <li><a href="{% url 'busca:mapa' %}">Mapa</a></li>
+          <li><a href="{% url 'informativo:sobre' %}">Sobre nós</a></li>
+          <li><a href="{% url 'informativo:como_descartar' %}">Como Descartar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Informações</h4>
+        <ul>
+          <li><a href="{% url 'informativo:cuidados' %}">Cuidados no descarte</a></li>
+          <li><a href="{% url 'informativo:impactos' %}">Impactos ambientais</a></li>
+          <li><a href="{% url 'informativo:sustentabilidade' %}">Sustentabilidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p><a href="mailto:contato@email.com">contato@email.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var botao = document.getElementById("botao-menu-usuario");
+      if (!botao) return;
+      var lista = document.getElementById("lista-menu-usuario");
+      botao.addEventListener("click", function () {
+        var aberto = lista.classList.toggle("aberta");
+        botao.setAttribute("aria-expanded", aberto);
+      });
+      document.addEventListener("click", function (evento) {
+        if (!evento.target.closest(".menu-usuario")) lista.classList.remove("aberta");
+      });
+    })();
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

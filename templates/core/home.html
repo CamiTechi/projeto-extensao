@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block titulo %}Início{% endblock %}
+{% block conteudo %}
+<section class="hero">
+  <div class="hero__texto">
+    <h1>Encontre pontos de coleta perto de você</h1>
+    <p>Descarte corretamente e ajude a criar um mundo mais sustentável.</p>
+    <a class="botao botao--claro" href="{% url 'busca:mapa' %}">Ver pontos de coleta</a>
+  </div>
+  <div class="hero__imagem" aria-hidden="true"></div>
+</section>
+
+<section class="secao-como-funciona">
+  <h2 class="titulo-central">Como funciona?</h2>
+  <div class="passos">
+    <div class="passo"><span class="passo__icone">🔍</span><h4>Escolha a categoria</h4><p>Selecione o tipo de material que deseja descartar</p></div>
+    <span class="passo__seta">›</span>
+    <div class="passo"><span class="passo__icone">📍</span><h4>Informe a localização</h4><p>Use sua localização atual ou o CEP</p></div>
+    <span class="passo__seta">›</span>
+    <div class="passo"><span class="passo__icone">☰</span><h4>Veja pontos próximos</h4><p>Confira os pontos de coleta mais próximos de você</p></div>
+    <span class="passo__seta">›</span>
+    <div class="passo"><span class="passo__icone">✔</span><h4>Descarte correto</h4><p>Leve o seu material até o ponto de coleta</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="titulo-central">Conheça nossas categorias</h2>
+  <p class="texto-central">Selecione uma categoria para visualizar seus itens</p>
+  <div class="grade-selects">
+    <div class="grade-4">
+      {% for c in categorias %}
+        <select name="categoria" class="select-categoria"
+                data-url="{% url 'busca:formulario' %}"
+                onchange="if (this.value) { window.location.href = this.dataset.url + '?categoria=' + this.value; }">
+          <option value="">{{ c.nome }}</option>
+          <option value="{{ c.id }}">Buscar {{ c.nome|lower }}</option>
+        </select>
+      {% endfor %}
+    </div>
+  </div>
+  <p class="texto-central"><a class="botao" href="{% url 'busca:formulario' %}">Procurar por pontos próximos</a></p>
+</section>
+
+<section class="por-que-descartar">
+  <h2 class="titulo-central">Por que descartar corretamente?</h2>
+  <div class="por-que-descartar__grade">
+    <span class="por-que-descartar__icone">🌍</span>
+    <p>O descarte incorreto de resíduos contamina o solo, a água e o ar, além de colocar
+       em risco a saúde humana e animal. Descartar cada material no lugar certo é um
+       passo simples que faz parte de um consumo mais consciente e sustentável.</p>
+    <div class="por-que-descartar__icones">
+      <span>🌱</span>
+      <span>♻</span>
+    </div>
+  </div>
+  <p><a class="botao botao--claro" href="{% url 'informativo:cuidados' %}">Saiba mais</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Meu perfil{% endblock %}
+{% block conteudo %}
+<div class="layout-conta">
+  {% include "contas/_sidebar_perfil.html" with ativo="visao_geral" %}
+  <div>
+    <h1>Meu perfil</h1>
+    <p class="texto-suave">Gerencie suas informações</p>
+
+    <div class="cartao cartao--perfil">
+      <div>
+        <h3>Informações pessoais</h3>
+        <dl class="resumo">
+          <dt>Nome completo</dt><dd>{{ user.first_name|default:"Não informado" }}</dd>
+          <dt>E-mail</dt><dd>{{ user.email }}</dd>
+          <dt>Telefone</dt><dd>Não informado</dd>
+        </dl>
+      </div>
+      <div class="avatar-grande" aria-hidden="true">👤</div>
+    </div>
+
+    <h2 class="subtitulo">Atividade recente</h2>
+    <div class="grade-2">
+      <a class="cartao cartao--link" href="{% url 'contas:minhas_avaliacoes' %}">📝 Avaliações realizadas</a>
+      <a class="cartao cartao--link" href="{% url 'contas:locais_favoritos' %}">♡ Locais favoritos</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

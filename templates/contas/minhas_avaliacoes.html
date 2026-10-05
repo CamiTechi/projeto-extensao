@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Minhas avaliações{% endblock %}
+{% block conteudo %}
+<div class="layout-conta">
+  {% include "contas/_sidebar_perfil.html" with ativo="minhas_avaliacoes" %}
+  <div>
+    <h1>Minhas avaliações</h1>
+    <p class="texto-suave">Veja, edite ou remova avaliações feitas</p>
+    <div class="lista-pontos">
+      {% for i in "123" %}
+        <div class="linha-ponto">
+          <div class="linha-ponto__imagem" aria-hidden="true"></div>
+          <div class="linha-ponto__info">
+            <strong>Nome do local</strong>
+            <span>Endereço</span>
+            <span class="texto-suave">Categoria</span>
+          </div>
+          <div class="linha-ponto__estrelas">★★★★★</div>
+          <button type="button" class="botao botao--secundario" disabled>Editar</button>
+          <button type="button" class="botao botao--perigo" disabled>Excluir</button>
+        </div>
+      {% endfor %}
+    </div>
+    <p class="aviso aviso--previa">Prévia visual — suas avaliações reais aparecerão aqui em breve.</p>
+  </div>
+</div>
+{% endblock %}

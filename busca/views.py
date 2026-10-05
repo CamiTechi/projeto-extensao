@@ -1,0 +1,59 @@
+from django.shortcuts import redirect, render
+
+from residuos.models import Categoria, Material
+
+from .forms import BuscaForm
+
+SESSION_KEY = "busca_atual"
+
+
+def formulario(request):
+    if request.method == "POST":
+        form = BuscaForm(request.POST)
+        if form.is_valid():
+            dados = form.cleaned_data
+            request.session[SESSION_KEY] = {
+                "categoria_id": dados["categoria"].id,
+                "material_id": dados["material"].id,
+                "cep": dados["cep"],
+                "latitude": dados["latitude"],
+                "longitude": dados["longitude"],
+            }
+            return redirect("busca:resumo")
+    else:
+        inicial = {}
+        categoria_id = request.GET.get("categoria")
+        if categoria_id and categoria_id.isdigit():
+            inicial["categoria"] = categoria_id
+        material_id = request.GET.get("material")
+        if material_id and material_id.isdigit():
+            inicial["material"] = material_id
+        form = BuscaForm(initial=inicial)
+    return render(request, "busca/formulario.html", {"form": form})
+
+
+def resumo(request):
+    dados = request.session.get(SESSION_KEY)
+    if not dados:
+        return redirect("busca:formulario")
+    contexto = {
+        "categoria": Categoria.objects.filter(pk=dados["categoria_id"]).first(),
+        "material": Material.objects.filter(pk=dados["material_id"]).first(),
+        "cep": dados["cep"],
+        "usa_localizacao_atual": dados["latitude"] is not None,
+    }
+    return render(request, "busca/resumo.html", contexto)
+
+
+# Dados fictícios só para dar vida ao mockup do mapa (US10-US15 entram na Sprint 2
+# com geolocalização, distância e resultados reais).
+PONTOS_MOCK = [
+    {"nome": "Ecoponto Vila Verde", "endereco": "Av. das Flores, 120 - Centro",
+     "horario": "Seg. a sáb., 8h às 18h", "distancia": "1,2 km", "categorias": "Vidro, PET, Alumínio"},
+    {"nome": "Coleta Eletrô Recicla", "endereco": "Rua dos Ipês, 45 - Jardim Primavera",
+     "horario": "Seg. a sex., 9h às 17h", "distancia": "2,8 km", "categorias": "Lixo Eletrônico, Pilhas e Baterias"},
+]
+
+
+def mapa(request):
+    return render(request, "busca/mapa.html", {"pontos": PONTOS_MOCK})

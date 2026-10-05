@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block titulo %}Cuidados no Descarte{% endblock %}
+{% block conteudo %}
+<div class="duas-colunas">
+  <div>
+    <h1>Cuidados no descarte</h1>
+    <p>Descartar um resíduo no lugar certo é só metade do trabalho: alguns cuidados no
+       transporte e no armazenamento evitam acidentes e contaminação.</p>
+  </div>
+  <aside class="painel-lateral">
+    <h3>Por que é importante?</h3>
+    <p>Resíduos mal manuseados podem vazar substâncias tóxicas, causar ferimentos com
+       cacos ou pontas afiadas e contaminar outros materiais recicláveis.</p>
+  </aside>
+</div>
+
+<div class="duas-colunas duas-colunas--33">
+  <div class="cartao cartao--info">
+    <h3>ℹ Dicas gerais para todos os materiais</h3>
+    <div class="grade-4 grade-4--icones">
+      <div><span class="icone-dica">✂</span><p>Separe os resíduos</p></div>
+      <div><span class="icone-dica">🧽</span><p>Limpe quando possível</p></div>
+      <div><span class="icone-dica">📦</span><p>Armazene com cuidado</p></div>
+      <div><span class="icone-dica">📍</span><p>Descarte no local certo</p></div>
+    </div>
+  </div>
+  <div class="cartao cartao--alerta">
+    <h3>⚠ Atenção</h3>
+    <p>Nunca descarte pilhas, lâmpadas ou remédios vencidos no lixo comum ou na pia —
+       esses materiais exigem pontos de coleta específicos.</p>
+  </div>
+</div>
+
+<section>
+  <h2 class="titulo-central">Cuidado específico por tipo de material</h2>
+  <div class="grade-4" id="grade-cuidados">
+    {% for c in categorias %}
+      <div class="cartao {% if forloop.counter > 4 %}oculto-inicial{% endif %}">
+        <h4>{{ c.nome }}</h4>
+        <p>Manuseie com atenção e leve a um ponto de coleta específico para {{ c.nome|lower }}.
+           Consulte a página "Como descartar" para orientações detalhadas.</p>
+      </div>
+    {% endfor %}
+  </div>
+  <button type="button" class="link-expandir" id="btn-carregar-mais">Carregar mais ˅</button>
+</section>
+
+<section class="faixa-cta">
+  <span class="faixa-cta__icone">🌱</span>
+  <p>Cuidar do descarte é cuidar do planeta.</p>
+  <a class="botao botao--claro" href="{% url 'busca:mapa' %}">Encontrar ponto de coleta</a>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById("btn-carregar-mais").addEventListener("click", function () {
+  var ocultos = document.querySelectorAll("#grade-cuidados .oculto-inicial");
+  var expandido = this.textContent.indexOf("menos") > -1;
+  ocultos.forEach(function (el) { el.style.display = expandido ? "none" : "block"; });
+  this.textContent = expandido ? "Carregar mais ˅" : "Carregar menos ˄";
+});
+</script>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block titulo %}Como Descartar{% endblock %}
+{% block conteudo %}
+<div class="duas-colunas duas-colunas--33">
+  <div>
+    <h1>Como descartar</h1>
+    <p>
+      Ficou em dúvida sobre como descartar algum material? Aqui você encontra informações sobre o descarte correto de diversos tipos de resíduos, além de dicas para reduzir a quantidade de lixo que produzimos.
+    </p>
+    <h2 class="subtitulo">Escolha uma categoria</h2>
+    <div class="grade-botoes">
+      {% for c in categorias %}
+        <a class="botao-categoria {% if selecionada.id == c.id %}botao-categoria--ativo{% endif %}"
+           href="{% url 'informativo:como_descartar' %}?categoria={{ c.slug }}#detalhe">{{ c.nome }}</a>
+      {% endfor %}
+    </div>
+
+    {% if selecionada %}
+      <div class="painel-detalhe" id="detalhe">
+        <a class="link-voltar" href="{% url 'informativo:como_descartar' %}">← voltar</a>
+        <h3>{{ selecionada.nome }}</h3>
+        <p>{{ orientacao }}</p>
+        <p><strong>Materiais aceitos nesta categoria:</strong>
+          {% for m in selecionada.materiais.all %}{{ m.nome }}{% if not forloop.last %}, {% endif %}{% endfor %}
+        </p>
+        <a class="botao" href="{% url 'busca:formulario' %}?categoria={{ selecionada.id }}">Encontrar ponto de coleta</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <aside class="painel-lateral painel-lateral--destaque">
+    <h3>💡 Dicas importantes</h3>
+    <p>Nunca misture resíduos recicláveis com lixo comum. Separar corretamente já é o
+       primeiro passo para um descarte consciente.</p>
+    <div class="citacao">A sustentabilidade começa com pequenas atitudes.</div>
+  </aside>
+</div>
+
+<section class="secao-como-funciona">
+  <h2 class="titulo-central">Como funciona?</h2>
+  <div class="passos">
+    <div class="passo"><span class="passo__icone">🔍</span><h4>Escolha a categoria</h4><p>Selecione o tipo de material que deseja descartar</p></div>
+    <span class="passo__seta">›</span>
+    <div class="passo"><span class="passo__icone">📍</span><h4>Informe a localização</h4><p>Use sua localização atual ou o CEP</p></div>
+    <span class="passo__seta">›</span>
+    <div class="passo"><span class="passo__icone">☰</span><h4>Veja pontos próximos</h4><p>Confira os pontos de coleta mais próximos de você</p></div>
+    <span class="passo__seta">›</span>
+    <div class="passo"><span class="passo__icone">✔</span><h4>Descarte corretamente</h4><p>Leve o seu material até o ponto de coleta</p></div>
+  </div>
+</section>
+
+<section class="faixa-cta">
+  <span class="faixa-cta__icone">🌍</span>
+  <p>Cada material descartado corretamente é um passo a mais para um planeta mais saudável.</p>
+  <a class="botao botao--claro" href="{% url 'busca:mapa' %}">Explorar pontos de coleta</a>
+</section>
+{% endblock %}
