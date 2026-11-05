@@ -1,3 +1,6 @@
+from django.http import JsonResponse
+from .geo import haversine_km
+from .models import PontoColeta
 from django.shortcuts import redirect, render
 
 from residuos.models import Categoria, Material
@@ -57,3 +60,20 @@ PONTOS_MOCK = [
 
 def mapa(request):
     return render(request, "busca/mapa.html", {"pontos": PONTOS_MOCK})
+
+def api_pontos(request):
+    lat, lng = float(request.GET["lat"]), float(request.GET["lng"])
+    material_id = request.GET["material"]
+
+    pontos = PontoColeta.objects.filter(ativo=True, materiais__id=material_id)
+    resultado = []
+
+    for p in pontos:
+        km = haversine_km(lat, lng, p.latitude, p.longitude)
+        resultado.append({
+            "id": p.id, "nome": p.nome, "endereco": p.endereco, "horario": p.horario,
+            "lat": p.latitude, "lng": p.longitude, "distancia_km": round(km, 1), 
+        })
+        resultado.sort(key=lambda x: x["distancia_km"])
+        return JsonResponse({"pontos": resultado[:20]})
+    
