@@ -1,10 +1,5 @@
-<<<<<<< HEAD
 from django.contrib.auth import views as auth_views
 from django.urls import path, reverse_lazy
-=======
-from django.contrib.auth.views import LogoutView
-from django.urls import path
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 
 from . import views
 
@@ -13,7 +8,6 @@ app_name = "contas"
 urlpatterns = [
     path("cadastro/", views.cadastro, name="cadastro"),
     path("entrar/", views.EntrarView.as_view(), name="login"),
-<<<<<<< HEAD
     path("sair/", auth_views.LogoutView.as_view(), name="logout"),
     path("perfil/", views.visao_geral, name="visao_geral"),
     path("perfil/editar/", views.editar_perfil, name="editar_perfil"),
@@ -52,11 +46,4 @@ urlpatterns = [
         auth_views.PasswordResetCompleteView.as_view(template_name="contas/recuperar_senha_concluido.html"),
         name="recuperar_senha_concluido",
     ),
-=======
-    path("sair/", LogoutView.as_view(), name="logout"),
-    path("perfil/", views.visao_geral, name="visao_geral"),
-    path("perfil/editar/", views.editar_perfil, name="editar_perfil"),
-    path("perfil/avaliacoes/", views.minhas_avaliacoes, name="minhas_avaliacoes"),
-    path("perfil/favoritos/", views.locais_favoritos, name="locais_favoritos"),
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 ]

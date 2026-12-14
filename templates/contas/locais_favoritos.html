@@ -1,8 +1,5 @@
 {% extends "base.html" %}
-<<<<<<< HEAD
 {% load icones %}
-=======
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 {% block titulo %}Locais favoritos{% endblock %}
 {% block conteudo %}
 <div class="layout-conta">
@@ -10,7 +7,6 @@
   <div>
     <h1>Locais favoritos</h1>
     <p class="texto-suave">Acesse rapidamente os pontos de coleta que você salvou</p>
-<<<<<<< HEAD
     {% if itens %}
       <form method="get" class="campo campo--ordenar">
         <label for="ordenar">Ordenar por</label>
@@ -52,28 +48,6 @@
         <a class="botao" href="{% url 'busca:mapa' %}">Encontrar pontos de coleta</a>
       </div>
     {% endif %}
-=======
-    <div class="campo campo--ordenar">
-      <label for="ordenar">Ordenar por</label>
-      <select id="ordenar" disabled><option>Mais recentes</option></select>
-    </div>
-    <div class="lista-pontos">
-      {% for i in "123" %}
-        <div class="linha-ponto">
-          <div class="linha-ponto__imagem" aria-hidden="true"></div>
-          <div class="linha-ponto__info">
-            <strong>Nome do local</strong>
-            <span>Endereço</span>
-            <span class="texto-suave">Categoria</span>
-          </div>
-          <div class="linha-ponto__estrelas">★★★★★</div>
-          <button type="button" class="botao botao--secundario" disabled>Ver no mapa</button>
-          <button type="button" class="botao botao--perigo" disabled>Remover</button>
-        </div>
-      {% endfor %}
-    </div>
-    <p class="aviso aviso--previa">Prévia visual — seus locais salvos aparecerão aqui em breve.</p>
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
   </div>
 </div>
 {% endblock %}

@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import json
 from unittest.mock import MagicMock, patch
 
@@ -32,23 +31,12 @@ def ia_responde_texto(texto):
 
 class ChatTests(TestCase):
     """US16 (herdado da Sprint 1)."""
-=======
-from django.test import Client, TestCase
-from django.urls import reverse
-
-from .models import Mensagem
-
-
-class ChatTests(TestCase):
-    """US16."""
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 
     def setUp(self):
         self.url = reverse("assistente:chat")
 
     def test_chat_acessivel_de_qualquer_pagina(self):
         for nome in ["core:home", "informativo:sobre", "informativo:como_descartar", "busca:mapa"]:
-<<<<<<< HEAD
             self.assertIn(self.url, self.client.get(reverse(nome)).content.decode(), nome)
 
     def test_enviar_pergunta_registra_no_historico(self):
@@ -56,17 +44,6 @@ class ChatTests(TestCase):
         self.assertEqual(Mensagem.objects.filter(autor="usuario").count(), 1)
         self.assertEqual(Mensagem.objects.filter(autor="assistente").count(), 1)
         self.assertIn("Posso jogar pilha no lixo comum?", self.client.get(self.url).content.decode())
-=======
-            html = self.client.get(reverse(nome)).content.decode()
-            self.assertIn(self.url, html, nome)
-
-    def test_enviar_pergunta_registra_no_historico(self):
-        self.client.post(self.url, {"texto": "Como descartar pilhas?"})
-        self.assertEqual(Mensagem.objects.filter(autor="usuario").count(), 1)
-        self.assertEqual(Mensagem.objects.filter(autor="assistente").count(), 1)
-        html = self.client.get(self.url).content.decode()
-        self.assertIn("Como descartar pilhas?", html)
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 
     def test_historico_mantem_ordem_da_conversa(self):
         self.client.post(self.url, {"texto": "primeira"})
@@ -81,7 +58,6 @@ class ChatTests(TestCase):
 
     def test_historico_e_isolado_por_visitante(self):
         self.client.post(self.url, {"texto": "pergunta privada"})
-<<<<<<< HEAD
         self.assertNotContains(Client().get(self.url), "pergunta privada")
 
     def test_aviso_de_ia_so_aparece_quando_a_ia_esta_ativa(self):
@@ -603,7 +579,3 @@ class AlertasDeSegurancaTests(TestCase):
         r = self.client.post(reverse("assistente:chat"), {"texto": "posso queimar a bateria?"}, follow=True)
         self.assertContains(r, "Não queime pilhas nem baterias")
         self.assertNotContains(r, "Está correto?")
-=======
-        outro = Client()
-        self.assertNotContains(outro.get(self.url), "pergunta privada")
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b

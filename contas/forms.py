@@ -32,25 +32,17 @@ class CadastroForm(forms.Form):
         return dados
 
     def salvar(self):
-<<<<<<< HEAD
         from .models import perfil_do
 
         dados = self.cleaned_data
         usuario = User.objects.create_user(
-=======
-        dados = self.cleaned_data
-        return User.objects.create_user(
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
             username=dados["email"],
             email=dados["email"],
             password=dados["senha"],
             first_name=dados["nome"],
         )
-<<<<<<< HEAD
         perfil_do(usuario)
         return usuario
-=======
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 
 
 class LoginForm(AuthenticationForm):
@@ -66,7 +58,6 @@ class LoginForm(AuthenticationForm):
 
     def clean_username(self):
         return self.cleaned_data["username"].strip().lower()
-<<<<<<< HEAD
 
 
 LIMITE_FOTO_MB = 3
@@ -166,5 +157,3 @@ class ExcluirContaForm(forms.Form):
         if not self.usuario.check_password(senha):
             raise forms.ValidationError("Senha incorreta.")
         return senha
-=======
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b

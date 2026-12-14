@@ -42,7 +42,6 @@ class ContatoTests(TestCase):
         r = self.client.post(reverse("core:contato"), {})
         self.assertEqual(r.status_code, 200)
         self.assertTrue(r.context["form"].errors)
-<<<<<<< HEAD
 
 
 class IconesTests(TestCase):
@@ -78,5 +77,3 @@ class IconesTests(TestCase):
 
     def test_home_usa_svg(self):
         self.assertContains(self.client.get(reverse("core:home")), "<svg")
-=======
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b

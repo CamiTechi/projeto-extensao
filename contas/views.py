@@ -1,5 +1,4 @@
 from django.contrib import messages
-<<<<<<< HEAD
 from django.contrib.auth import get_user_model, login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordChangeForm
@@ -17,14 +16,6 @@ from .forms import CadastroForm, EditarPerfilForm, ExcluirContaForm, LoginForm
 from .models import Favorito, perfil_do
 
 User = get_user_model()
-=======
-from django.contrib.auth import login
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth.views import LoginView
-from django.shortcuts import redirect, render
-
-from .forms import CadastroForm, LoginForm
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 
 
 def cadastro(request):
@@ -50,7 +41,6 @@ class EntrarView(LoginView):
 
 @login_required
 def visao_geral(request):
-<<<<<<< HEAD
     perfil = perfil_do(request.user)
     contexto = {
         "perfil": perfil,
@@ -58,14 +48,10 @@ def visao_geral(request):
         "total_favoritos": Favorito.objects.filter(usuario=request.user, ponto__ativo=True).count(),
     }
     return render(request, "contas/visao_geral.html", contexto)
-=======
-    return render(request, "contas/visao_geral.html")
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 
 
 @login_required
 def editar_perfil(request):
-<<<<<<< HEAD
     perfil = perfil_do(request.user)
     if request.method == "POST":
         form = EditarPerfilForm(request.POST, request.FILES, usuario=request.user)
@@ -119,14 +105,10 @@ def excluir_conta(request):
     else:
         form = ExcluirContaForm(usuario=request.user)
     return render(request, "contas/excluir_conta.html", {"form": form})
-=======
-    return render(request, "contas/editar_perfil.html")
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 
 
 @login_required
 def minhas_avaliacoes(request):
-<<<<<<< HEAD
     avaliacoes = Avaliacao.objects.filter(usuario=request.user).select_related("ponto")
     return render(request, "contas/minhas_avaliacoes.html", {"avaliacoes": avaliacoes})
 
@@ -136,14 +118,10 @@ ORDENS_FAVORITOS = {
     "nome": ("ponto__nome",),
     "nota": ("-media", "ponto__nome"),
 }
-=======
-    return render(request, "contas/minhas_avaliacoes.html")
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 
 
 @login_required
 def locais_favoritos(request):
-<<<<<<< HEAD
     ordem = request.GET.get("ordem", "recentes")
     if ordem not in ORDENS_FAVORITOS:
         ordem = "recentes"
@@ -204,6 +182,3 @@ def perfil_publico(request, usuario_id):
         "avaliacoes": avaliacoes,
     }
     return render(request, "contas/perfil_publico.html", contexto)
-=======
-    return render(request, "contas/locais_favoritos.html")
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b

@@ -1,8 +1,5 @@
 {% extends "base.html" %}
-<<<<<<< HEAD
 {% load icones avatares %}
-=======
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 {% block titulo %}Meu perfil{% endblock %}
 {% block conteudo %}
 <div class="layout-conta">
@@ -17,7 +14,6 @@
         <dl class="resumo">
           <dt>Nome completo</dt><dd>{{ user.first_name|default:"Não informado" }}</dd>
           <dt>E-mail</dt><dd>{{ user.email }}</dd>
-<<<<<<< HEAD
           <dt>Telefone</dt><dd>{{ perfil.telefone|default:"Não informado" }}</dd>
           <dt>Bairro</dt><dd>{{ perfil.bairro|default:"Não informado" }}</dd>
           <dt>Sobre você</dt><dd>{{ perfil.bio|default:"Nada escrito ainda" }}</dd>
@@ -27,23 +23,12 @@
         <p><a class="botao botao--secundario" href="{% url 'contas:editar_perfil' %}">Editar perfil</a></p>
       </div>
       <div class="avatar-grande">{% avatar user %}</div>
-=======
-          <dt>Telefone</dt><dd>Não informado</dd>
-        </dl>
-      </div>
-      <div class="avatar-grande" aria-hidden="true">👤</div>
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
     </div>
 
     <h2 class="subtitulo">Atividade recente</h2>
     <div class="grade-2">
-<<<<<<< HEAD
       <a class="cartao cartao--link" href="{% url 'contas:minhas_avaliacoes' %}">{% icone 'edit' 'icone--texto' %} Avaliações realizadas ({{ total_avaliacoes }})</a>
       <a class="cartao cartao--link" href="{% url 'contas:locais_favoritos' %}">{% icone 'heart' 'icone--texto' %} Locais favoritos ({{ total_favoritos }})</a>
-=======
-      <a class="cartao cartao--link" href="{% url 'contas:minhas_avaliacoes' %}">📝 Avaliações realizadas</a>
-      <a class="cartao cartao--link" href="{% url 'contas:locais_favoritos' %}">♡ Locais favoritos</a>
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
     </div>
   </div>
 </div>

@@ -40,7 +40,6 @@ class InformativoTests(TestCase):
         html = self.client.get(reverse("informativo:sustentabilidade")).content.decode()
         for trecho in ["Ambiental", "Social", "Econômico"]:
             self.assertIn(trecho, html)
-<<<<<<< HEAD
 
 
 class Sprint2InformativoTests(TestCase):
@@ -65,5 +64,3 @@ class Sprint2InformativoTests(TestCase):
                        "Você sabia?", "Encontrar ponto de coleta"]:
             self.assertIn(trecho, html)
         self.assertEqual(html.count("<div"), html.count("</div>"))  # estrutura balanceada
-=======
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b

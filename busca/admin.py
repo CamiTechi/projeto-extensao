@@ -1,6 +1,5 @@
 from django.contrib import admin
 
-<<<<<<< HEAD
 from .models import Avaliacao, PontoColeta
 
 
@@ -46,15 +45,3 @@ class AvaliacaoAdmin(admin.ModelAdmin):
     list_display = ("ponto", "usuario", "nota", "atualizada_em")
     list_filter = ("nota",)
     search_fields = ("ponto__nome", "usuario__email", "comentario")
-=======
-from .models import PontoColeta
-
-@admin.register(PontoColeta)
-class PontoColetaAdmin(admin.ModelAdmin):
-    list_display = ("nome", "endereco", "ativo")
-    list_filter = ("ativo", "materiais__categoria")
-    search_fields = ("nome", "endereco")
-    filter_horizontal = ("materiais",)
-
-# Register your models here.
->>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
