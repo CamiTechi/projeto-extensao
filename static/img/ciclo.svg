@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Ciclo da reciclagem">
+<defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f9142"/><stop offset="1" stop-color="#12331a"/></linearGradient></defs>
+<rect width="400" height="300" rx="20" fill="url(#c)"/>
+<circle cx="330" cy="55" r="28" fill="#fff6c2" opacity=".9"/>
+<path d="M0 250 Q100 215 200 245 T400 235 V300 H0Z" fill="#256029"/>
+<g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M200 70 A80 80 0 0 1 270 112"/><path d="M276 150 A80 80 0 0 1 238 218"/><path d="M162 218 A80 80 0 0 1 126 112"/></g>
+<g fill="#fff"><path d="M276 98 l16 22 -26 2z"/><path d="M238 232 l-26 -2 14 -22z"/><path d="M118 124 l-6 -26 26 8z"/></g>
+<text x="200" y="158" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#fff">Reciclar</text>
+<text x="200" y="182" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#cfe6d2">separar · levar · reaproveitar</text>
+</svg>

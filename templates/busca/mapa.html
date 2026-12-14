@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Mapa{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endblock %}
+{% block conteudo %}
+<h1>Mapa de pontos de coleta</h1>
+<p class="texto-suave">Encontre os pontos mais próximos de você</p>
+
+<div class="duas-colunas duas-colunas--33">
+  <form class="cartao cartao--filtros" id="form-mapa" novalidate
+        data-url-pontos="{% url 'busca:api_pontos' %}"
+        data-url-materiais="{% url 'residuos:materiais' 0 %}"
+        data-centro-lat="{{ centro_lat|stringformat:'f' }}"
+        data-centro-lng="{{ centro_lng|stringformat:'f' }}"
+        data-zoom="{{ zoom }}">
+    <div class="filtros__cabecalho"><h3>Filtros</h3></div>
+    <div class="campo">
+      <label for="filtro-categoria">Categoria</label>
+      <select id="filtro-categoria" name="categoria">
+        <option value="">Todas as categorias</option>
+        {% for c in categorias %}<option value="{{ c.id }}">{{ c.nome }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="campo">
+      <label for="filtro-material">Materiais</label>
+      <select id="filtro-material" name="material">
+        <option value="">Todos os materiais</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label for="filtro-cep">Digite seu CEP</label>
+      <input type="text" id="filtro-cep" name="cep" placeholder="00000-000" maxlength="9"
+             inputmode="numeric" autocomplete="postal-code">
+    </div>
+    <button type="submit" class="botao" id="btn-buscar">Buscar</button>
+    <p class="texto-central texto-suave">ou</p>
+    <button type="button" class="botao botao--secundario" id="btn-localizacao">Usar minha localização</button>
+    <p id="status-mapa" class="ajuda" role="status" aria-live="polite"></p>
+  </form>
+
+  <div id="mapa-pontos" class="mapa-pontos" aria-label="Mapa com os pontos de coleta"></div>
+</div>
+
+<section>
+  <h2 class="titulo-central">Pontos de coleta próximos</h2>
+  <div class="lista-cabecalho">
+    <p id="resumo-lista" class="texto-suave" role="status" aria-live="polite">Carregando pontos...</p>
+    <div class="campo campo--ordenar">
+      <label for="ordem">Ordenar por</label>
+      <select id="ordem">
+        <option value="proximidade">Mais próximo</option>
+        <option value="nome">Nome (A–Z)</option>
+      </select>
+    </div>
+  </div>
+  <p id="aviso-lista" class="aviso" hidden></p>
+  <div class="lista-pontos" id="lista-pontos"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+<script src="{% static 'js/mapa.js' %}"></script>
+{% endblock %}

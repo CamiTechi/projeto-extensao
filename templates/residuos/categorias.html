@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Categorias{% endblock %}
+{% block conteudo %}
+<h1>Categorias de resíduos</h1>
+<p class="texto-suave">Confira os materiais aceitos em cada categoria.
+   Para orientações de descarte, veja a página <a href="{% url 'informativo:como_descartar' %}">Como Descartar</a>.</p>
+{% for c in categorias %}
+  <section class="cartao" id="{{ c.slug }}" style="margin-bottom:1rem;">
+    <h2>{{ c.nome }}</h2>
+    <div class="grade-4">
+      {% for m in c.materiais.all %}<span class="tag-previa">{{ m.nome }}</span>{% endfor %}
+    </div>
+  </section>
+{% empty %}
+  <p>Nenhuma categoria cadastrada.</p>
+{% endfor %}
+{% endblock %}

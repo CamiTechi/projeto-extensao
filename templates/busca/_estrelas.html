@@ -1,0 +1,1 @@
+{% load icones %}<span class="estrelas" role="img" aria-label="Nota {{ nota }} de 5">{% for _ in "12345" %}{% if forloop.counter <= nota %}{% icone 'star' 'estrela' preenchido=True %}{% else %}{% icone 'star' 'estrela estrela--vazia' %}{% endif %}{% endfor %}</span>

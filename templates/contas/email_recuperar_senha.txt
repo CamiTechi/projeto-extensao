@@ -1,0 +1,10 @@
+Olá!
+
+Recebemos um pedido para redefinir a senha da sua conta no DescarteAqui.
+Para criar uma nova senha, acesse o link abaixo:
+
+{{ protocol }}://{{ domain }}{% url 'contas:recuperar_senha_confirmar' uidb64=uid token=token %}
+
+Se você não fez esse pedido, ignore este e-mail: sua senha continua a mesma.
+
+Equipe DescarteAqui

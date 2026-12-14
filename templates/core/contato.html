@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load icones %}
+{% block titulo %}Contato{% endblock %}
+{% block conteudo %}
+<h1>Contato</h1>
+<div class="duas-colunas duas-colunas--33">
+  <div class="cartao cartao--formulario">
+    <h3>Fale conosco</h3>
+    <p class="texto-suave">Tem alguma dúvida ou sugestão? Envie uma mensagem para a nossa equipe.</p>
+    <form method="post" class="formulario">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <ul class="erros">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% for campo in form %}
+        <div class="campo">
+          <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+          {{ campo }}
+          {{ campo.errors }}
+        </div>
+      {% endfor %}
+      <button type="submit" class="botao">Enviar mensagem</button>
+    </form>
+  </div>
+  <aside class="painel-lateral">
+    <h3>Outra forma de contato</h3>
+        <p>{% icone 'mail' 'icone--texto' %} <a href="mailto:regina.techi@estudante.ifmt.edu.br">regina.techi@estudante.ifmt.edu.br</a></p>
+    <p class="texto-suave">Respondemos em até 2 dias úteis.</p>
+  </aside>
+</div>
+{% endblock %}

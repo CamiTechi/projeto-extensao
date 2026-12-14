@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load icones %}
+{% block titulo %}Locais favoritos{% endblock %}
+{% block conteudo %}
+<div class="layout-conta">
+  {% include "contas/_sidebar_perfil.html" with ativo="locais_favoritos" %}
+  <div>
+    <h1>Locais favoritos</h1>
+    <p class="texto-suave">Acesse rapidamente os pontos de coleta que você salvou</p>
+    {% if itens %}
+      <form method="get" class="campo campo--ordenar">
+        <label for="ordenar">Ordenar por</label>
+        <select id="ordenar" name="ordem" onchange="this.form.submit()">
+          <option value="recentes" {% if ordem == "recentes" %}selected{% endif %}>Mais recentes</option>
+          <option value="nome" {% if ordem == "nome" %}selected{% endif %}>Nome (A–Z)</option>
+          <option value="nota" {% if ordem == "nota" %}selected{% endif %}>Melhor avaliados</option>
+        </select>
+        <noscript><button type="submit" class="botao botao--secundario">Aplicar</button></noscript>
+      </form>
+      <div class="lista-pontos">
+        {% for item in itens %}
+          <div class="linha-ponto">
+            <div class="linha-ponto__info">
+              <strong><a href="{% url 'busca:detalhe' item.ponto.id %}">{{ item.ponto.nome }}</a></strong>
+              <span>{{ item.ponto.endereco }}{% if item.ponto.bairro %} — {{ item.ponto.bairro }}{% endif %}</span>
+              {% if item.categorias %}<span class="texto-suave">{{ item.categorias }}</span>{% endif %}
+            </div>
+            <div class="linha-ponto__estrelas">
+              {% if item.media %}
+                {% include "busca/_estrelas.html" with nota=item.media|floatformat:"0" %}
+                <span class="texto-suave">{{ item.media|floatformat:1 }} ({{ item.total_avaliacoes }})</span>
+              {% else %}
+                <span class="texto-suave">Sem avaliações</span>
+              {% endif %}
+            </div>
+            <a class="botao botao--secundario" href="{% url 'busca:detalhe' item.ponto.id %}">Ver no mapa</a>
+            <form method="post" action="{% url 'contas:alternar_favorito' item.ponto.id %}" class="form-inline">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{% url 'contas:locais_favoritos' %}?ordem={{ ordem }}">
+              <button type="submit" class="botao botao--perigo">Remover</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="cartao">
+        <p>Você ainda não salvou nenhum ponto de coleta. Abra um ponto no mapa e use o botão <strong>Favoritar</strong> para guardá-lo aqui.</p>
+        <a class="botao" href="{% url 'busca:mapa' %}">Encontrar pontos de coleta</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

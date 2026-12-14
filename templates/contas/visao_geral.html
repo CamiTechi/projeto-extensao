@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load icones avatares %}
+{% block titulo %}Meu perfil{% endblock %}
+{% block conteudo %}
+<div class="layout-conta">
+  {% include "contas/_sidebar_perfil.html" with ativo="visao_geral" %}
+  <div>
+    <h1>Meu perfil</h1>
+    <p class="texto-suave">Gerencie suas informações</p>
+
+    <div class="cartao cartao--perfil">
+      <div>
+        <h3>Informações pessoais</h3>
+        <dl class="resumo">
+          <dt>Nome completo</dt><dd>{{ user.first_name|default:"Não informado" }}</dd>
+          <dt>E-mail</dt><dd>{{ user.email }}</dd>
+          <dt>Telefone</dt><dd>{{ perfil.telefone|default:"Não informado" }}</dd>
+          <dt>Bairro</dt><dd>{{ perfil.bairro|default:"Não informado" }}</dd>
+          <dt>Sobre você</dt><dd>{{ perfil.bio|default:"Nada escrito ainda" }}</dd>
+          <dt>Perfil público</dt>
+          <dd>{% if perfil.perfil_publico %}Sim — <a href="{% url 'contas:perfil_publico' user.pk %}">ver como as outras pessoas veem</a>{% else %}Não — só você vê seus dados{% endif %}</dd>
+        </dl>
+        <p><a class="botao botao--secundario" href="{% url 'contas:editar_perfil' %}">Editar perfil</a></p>
+      </div>
+      <div class="avatar-grande">{% avatar user %}</div>
+    </div>
+
+    <h2 class="subtitulo">Atividade recente</h2>
+    <div class="grade-2">
+      <a class="cartao cartao--link" href="{% url 'contas:minhas_avaliacoes' %}">{% icone 'edit' 'icone--texto' %} Avaliações realizadas ({{ total_avaliacoes }})</a>
+      <a class="cartao cartao--link" href="{% url 'contas:locais_favoritos' %}">{% icone 'heart' 'icone--texto' %} Locais favoritos ({{ total_favoritos }})</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

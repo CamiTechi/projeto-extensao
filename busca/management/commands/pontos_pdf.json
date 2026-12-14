@@ -1,0 +1,785 @@
+[
+ {
+  "nome": "CS ALVORADA",
+  "endereco": "R. Piratininga, S/N",
+  "bairro": "Alvorada",
+  "cep": "78048-630",
+  "telefone": "(65) 3617-1700",
+  "horario": "Seg. a sex., 7h às 11h - 13h às 17h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.57936337,
+  "longitude": -56.08141079
+ },
+ {
+  "nome": "CS UBS Quilombo",
+  "endereco": "R. Américo Salgado, S/N",
+  "bairro": "Quilombo",
+  "cep": "78043-532",
+  "telefone": "(65) 3617-1489",
+  "horario": "Seg. a sex., 7h às 16h45",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.58234447,
+  "longitude": -56.09915105
+ },
+ {
+  "nome": "Centro Socio Educativo Pomeri",
+  "endereco": "Av. Dos Trabalhadores",
+  "bairro": "Novo Mato Grosso",
+  "cep": "78050-700",
+  "telefone": "(65) 3648-3225",
+  "horario": "Seg. a sex., 7h às 17h - sáb., 7h às 11h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.58135591,
+  "longitude": -56.04294205
+ },
+ {
+  "nome": "Centro de Saúde Dom Aquino",
+  "endereco": "R. Irmã Elvira Paris, S/N",
+  "bairro": "Dom Aquino",
+  "cep": "78015-170",
+  "telefone": "(65) 3617-1256",
+  "horario": "Seg. a sex., 7h às 17h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.60824182,
+  "longitude": -56.09319468
+ },
+ {
+  "nome": "Drogaria São Paulo - Alphaville",
+  "endereco": "AV. ÉRICO GONÇALVES PREZA FILHO, S/N",
+  "bairro": "Alphaville",
+  "cep": "78061-302",
+  "telefone": "(65) 99919-8240",
+  "horario": "Atendimento 24hrs",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.59433708,
+  "longitude": -56.05982032
+ },
+ {
+  "nome": "Drogaria São Paulo - Alvorada",
+  "endereco": "Av. Historiador Rubens de Mendonça, 1575",
+  "bairro": "Alvorada",
+  "cep": "78050-000",
+  "telefone": "(65) 3028-8693",
+  "horario": "Seg. a dom., 7h às 23h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.58588309,
+  "longitude": -56.0821211
+ },
+ {
+  "nome": "Drogaria São Paulo - Bosque da Saude",
+  "endereco": "Av. Aclimação, 4",
+  "bairro": "Bosque da Saude",
+  "cep": "78050-040",
+  "telefone": "(65) 3027-8839",
+  "horario": "Seg. a sab., 7h às 23h - dom., 8h às 22h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.58610376,
+  "longitude": -56.07882674
+ },
+ {
+  "nome": "Drogaria São Paulo - Jardim Petropolis",
+  "endereco": "Av. Fernando Corrêa da Costa, 2510",
+  "bairro": "Jardim Petropolis",
+  "cep": "78070-000",
+  "telefone": "(65) 99677-5206",
+  "horario": "Seg. a sab., 7h às 23h , dom. , 08h às 23h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.61606755,
+  "longitude": -56.07175058
+ },
+ {
+  "nome": "Drogaria São Paulo - Shopping Pantanal",
+  "endereco": "Av. Historiador Rubens de Mendonça, 3.300",
+  "bairro": "Jardim Aclimacao",
+  "cep": "78050-250",
+  "telefone": "(65) 99627-3680",
+  "horario": "Seg. a sáb., 10h às 22h - dom., 14h - 20h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.57493859,
+  "longitude": -56.07247325
+ },
+ {
+  "nome": "Drogasil - Carumbé",
+  "endereco": "Av. Gov. Dante Martins de Oliveira, 3419",
+  "bairro": "Carumbé",
+  "cep": "78050-530",
+  "telefone": "(65) 4063-0520",
+  "horario": "Seg. a sab., 7h às 23h - dom., 8h às 22h",
+  "materiais": {
+   "Remédios vencidos": null,
+   "Pilhas e Baterias": null
+  },
+  "latitude": -15.58790671,
+  "longitude": -56.05867776
+ },
+ {
+  "nome": "PSF BELA VISTA",
+  "endereco": "Av. Oátomo Canavarros, S/N",
+  "bairro": "Bela Vista",
+  "cep": "78050-568",
+  "telefone": "(65) 3617-1338",
+  "horario": "Seg. a sex., 7h às 19h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.58470158,
+  "longitude": -56.05915173
+ },
+ {
+  "nome": "PSF RENASCER",
+  "endereco": "R. Rosário Oeste, S/N",
+  "bairro": "Pedregal",
+  "cep": "78061-364",
+  "telefone": "(65) 3318-6579",
+  "horario": "Seg. a sex., 7h às 11h - 13h às 17h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.59920221,
+  "longitude": -56.06718907
+ },
+ {
+  "nome": "PSF TERRA NOVA",
+  "endereco": "Av. Senegal, S/N",
+  "bairro": "Terra Nova",
+  "cep": "78010-325",
+  "telefone": "(65) 99218-0796",
+  "horario": "Seg. a sex., 7h às 19h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.58192503,
+  "longitude": -56.07346292
+ },
+ {
+  "nome": "Pague Menos - Boa Esperança",
+  "endereco": "Av. Fernando Corrêa da Costa, 2635 - Qd. 135",
+  "bairro": "Boa Esperança",
+  "cep": "78068-600",
+  "telefone": "4002-8282",
+  "horario": "Seg. a sab., 7h às 00h , dom. , 08h às 22h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.61672268,
+  "longitude": -56.06998066
+ },
+ {
+  "nome": "Pague Menos - Bela Vista",
+  "endereco": "Av. Ver. Juliano da Costa Marques, 1644",
+  "bairro": "Bela Vista",
+  "cep": "78050-560",
+  "telefone": "4002-8282",
+  "horario": "Seg. a sáb., 7h às 00h - dom., 7h às 22h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.581204,
+  "longitude": -56.05817536
+ },
+ {
+  "nome": "SVO - Serviço de Verificação de Óbitos",
+  "endereco": "R. Luis Philippe Pereira Leite, s/n",
+  "bairro": "Alvorada",
+  "cep": "78048-902",
+  "telefone": "(65) 98433-1474",
+  "horario": "Atendimento 24 horas",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.5815122,
+  "longitude": -56.07736555
+ },
+ {
+  "nome": "USF AREÃO",
+  "endereco": "Rua Des. Antonio Quirino De Araújo, S/N",
+  "bairro": "Areão",
+  "cep": "78015-580",
+  "telefone": "(65) 3318-6574",
+  "horario": "Seg. a sex., 7h às 19h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.60211108,
+  "longitude": -56.08354646
+ },
+ {
+  "nome": "USF Campo Velho Dr. Farid Seror",
+  "endereco": "Av. Pres. Médici, 515",
+  "bairro": "Campo Velho",
+  "cep": "78065-250",
+  "telefone": "(65) 3617-1601",
+  "horario": "Seg. a sex., 7h às 17h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.61800513,
+  "longitude": -56.08225165
+ },
+ {
+  "nome": "USF Ilza Terezinha Picolli",
+  "endereco": "R. K , S/N",
+  "bairro": "Res. Ilza Terezinha Picolli",
+  "cep": "78056-712",
+  "telefone": "(65) 3617-7364",
+  "horario": "Seg. a sex., 7h às 19h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.58443173,
+  "longitude": -56.04745972
+ },
+ {
+  "nome": "USF NOVO MATO GROSSO",
+  "endereco": "Rua Andradina, S/N",
+  "bairro": "Novo Mato Grosso",
+  "cep": "78056-712",
+  "telefone": "(65) 3617-7364",
+  "horario": "Seg. a sex., 7h às 11h - 13h15 às 17h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.58443173,
+  "longitude": -56.04745972
+ },
+ {
+  "nome": "USF PICO DO AMOR",
+  "endereco": "Rua Capitão Iporã, S/N",
+  "bairro": "Pico do Amor",
+  "cep": "78065-090",
+  "telefone": "(65) 99222-8546",
+  "horario": "Seg. a sex., 7h às 19h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.61105312,
+  "longitude": -56.08156001
+ },
+ {
+  "nome": "USF Pedregal",
+  "endereco": "R. Taiamã , S/N",
+  "bairro": "Pedregal",
+  "cep": "78060-185",
+  "telefone": "(65) 3617-1711",
+  "horario": "Seg. a sex., 7h às 17h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.59931064,
+  "longitude": -56.06741344
+ },
+ {
+  "nome": "USF Saúde Grande Terceiro",
+  "endereco": "Av. Rio Pirain, 780",
+  "bairro": "Grande Terceiro",
+  "cep": "78065-470",
+  "telefone": "(65) 3634-0593",
+  "horario": "Seg. a sex., 7h às 11h - 13h às 17h",
+  "materiais": {
+   "Remédios vencidos": null
+  },
+  "latitude": -15.62181623,
+  "longitude": -56.08081427
+ },
+ {
+  "nome": "Ecodescarte Reciclagem de Eletrônicos",
+  "endereco": "Av. Des. Antônio Quirino de Araújo, 1000",
+  "bairro": "Poção",
+  "cep": "78015-580",
+  "telefone": "(65) 99322-6174",
+  "horario": "Seg. a sex., 8h às 12h - 13h30 às 17h30 - sab., 8h às 12h",
+  "materiais": {
+   "Lixo Eletrônico": null,
+   "Pilhas e Baterias": null
+  },
+  "latitude": -15.6082584,
+  "longitude": -56.08811934
+ },
+ {
+  "nome": "ARAT",
+  "endereco": "R. A Vinte e Nove, 253",
+  "bairro": "Nossa Senhora Aparecida",
+  "cep": "78090-741",
+  "telefone": "(65) 98142-0400",
+  "horario": "Seg. a sex., 8h às 16h",
+  "materiais": {
+   "Lixo Eletrônico": null
+  },
+  "latitude": -15.64474438,
+  "longitude": -56.05001294
+ },
+ {
+  "nome": "Usadão Informática",
+  "endereco": "Tv. Celso Luis M de Almeida, 37",
+  "bairro": "Poção",
+  "cep": "78025-000",
+  "telefone": "(65) 3623-1828",
+  "horario": "Seg. a sex., 8h às 18h - sab., 8h às 12h",
+  "materiais": {
+   "Lixo Eletrônico": null
+  },
+  "latitude": -15.60805514,
+  "longitude": -56.08766639
+ },
+ {
+  "nome": "CRC Recytec MT",
+  "endereco": "R. 30, 826",
+  "bairro": "Jardim Industriario",
+  "cep": "78098-666",
+  "telefone": "(65) 99229-2675",
+  "horario": "Seg. a sex., 8h às 18h",
+  "materiais": {
+   "Lixo Eletrônico": [
+    "Computadores e notebooks",
+    "Teclados, mouses e periféricos",
+    "Televisores e monitores"
+   ]
+  },
+  "latitude": -15.64974971,
+  "longitude": -55.97953536
+ },
+ {
+  "nome": "Ponto de descarte de Resíduos Eletroeletrônicos - Magalu",
+  "endereco": "Av. Fernando Corrêa da Costa, 2142",
+  "bairro": "Jardim Petropolis",
+  "cep": "78065-000",
+  "telefone": "(65) 2128-4700",
+  "horario": "Seg. a sex., 8h30 às 18h30 - sab., 8h30 às 17h",
+  "materiais": {
+   "Lixo Eletrônico": null,
+   "Pilhas e Baterias": null
+  },
+  "latitude": -15.61542784,
+  "longitude": -56.07214944
+ },
+ {
+  "nome": "Ponto de descarte de Resíduos Eletroeletrônicos - Martinello",
+  "endereco": "Av. Fernando Corrêa da Costa, 3012",
+  "bairro": "Jardim Petropolis",
+  "cep": "78070-000",
+  "telefone": "(65) 99981-3746",
+  "horario": "Seg. a sab., 8h às 19h",
+  "materiais": {
+   "Lixo Eletrônico": null
+  },
+  "latitude": -15.61622154,
+  "longitude": -56.07169227
+ },
+ {
+  "nome": "Ponto de descarte de Resíduos Eletroeletrônicos - 3A",
+  "endereco": "Av. Brasil, 200",
+  "bairro": "Jardim das Américas",
+  "cep": "78070-000",
+  "telefone": "",
+  "horario": "Seg. a sab., 10h às 22h - dom., 11h às 22h",
+  "materiais": {
+   "Lixo Eletrônico": null,
+   "Pilhas e Baterias": null
+  },
+  "latitude": -15.61227204,
+  "longitude": -56.07352241
+ },
+ {
+  "nome": "Kalunga - Pantanal Shopping",
+  "endereco": "Av. Historiador Rubens de Mendonça, 3.300 Piso 02",
+  "bairro": "Jardim Aclimacao",
+  "cep": "78050-000",
+  "telefone": "(11) 3346-9966",
+  "horario": "Seg. a sab., 10h às 22h - dom., 14h às 22h",
+  "materiais": {
+   "Pilhas e Baterias": null
+  },
+  "latitude": -15.57617027,
+  "longitude": -56.07194126
+ },
+ {
+  "nome": "LOJAS AMERICANAS - Centro Norte",
+  "endereco": "R. Joaquim Murtinho, 196",
+  "bairro": "Centro Norte",
+  "cep": "78005-290",
+  "telefone": "(11) 4003-4848",
+  "horario": "seg., 8h às 18h - ter., 8h - 14h - qua. a sex., 8h às 20h - sab., 8h às 19h - dom., 8h às 15h",
+  "materiais": {
+   "Pilhas e Baterias": null
+  },
+  "latitude": -15.59757803,
+  "longitude": -56.09707104
+ },
+ {
+  "nome": "LOJAS AMERICANAS - CPA I",
+  "endereco": "Rua Jornalista Amaro de Figueiredo Falcão, 520",
+  "bairro": "Cpa I",
+  "cep": "78055-150",
+  "telefone": "(11) 4003-4848",
+  "horario": "Seg. a sab., 8h às 22h",
+  "materiais": {
+   "Pilhas e Baterias": null
+  },
+  "latitude": -15.55759125,
+  "longitude": -56.05073474
+ },
+ {
+  "nome": "Help Tech",
+  "endereco": "Rua Traçaia, 766",
+  "bairro": "Cidade Alta",
+  "cep": "78030-200",
+  "telefone": "(65) 3321-1190",
+  "horario": "Seg. a sex., 8h às 12h - 13h15 às 18h",
+  "materiais": {
+   "Pilhas e Baterias": null
+  },
+  "latitude": -15.60358586,
+  "longitude": -56.12442381
+ },
+ {
+  "nome": "Assaí Atacadista - Jardim das Américas",
+  "endereco": "Av. Fernando Corrêa da Costa, 1.255",
+  "bairro": "Jardim das Américas",
+  "cep": "78060-600",
+  "telefone": "(65) 3618-3850",
+  "horario": "Seg. a sab., 7h às 22h - dom., 7h às 18h",
+  "materiais": {
+   "Pilhas e Baterias": null
+  },
+  "latitude": -15.607988,
+  "longitude": -56.07843703
+ },
+ {
+  "nome": "DROGASIL CUIABÁ - GOIABEIRAS",
+  "endereco": "Av. Isaac Póvoas",
+  "bairro": "Goiabeiras",
+  "cep": "78032-015",
+  "telefone": "(65) 99936-6491",
+  "horario": "Seg. a sab., 7h às 23h - dom., 8h às 22h",
+  "materiais": {
+   "Remédios vencidos": null,
+   "Pilhas e Baterias": null
+  },
+  "latitude": -15.59477982,
+  "longitude": -56.10266546
+ },
+ {
+  "nome": "Biofour Reciclagem de Óleo de Cozinha Usado",
+  "endereco": "R. Alm. Pedro Álvares Cabral, 99",
+  "bairro": "Jardim Cuiaba",
+  "cep": "78043-210",
+  "telefone": "(65) 99332-1599",
+  "horario": "Seg. a sex., 7h30 às 17h30",
+  "materiais": {
+   "Óleo de cozinha": null
+  },
+  "latitude": -15.59693609,
+  "longitude": -56.11109097
+ },
+ {
+  "nome": "Projeto Fernisis",
+  "endereco": "R. K, 1444 - lote 46 54",
+  "bairro": "Distrito Industrial",
+  "cep": "78098-370",
+  "telefone": "(65) 99315-1630",
+  "horario": "Seg. a dom., 7h30 às 17h45",
+  "materiais": {
+   "Óleo de cozinha": null
+  },
+  "latitude": -15.66642019,
+  "longitude": -55.98764371
+ },
+ {
+  "nome": "Águas Cuiabá - Loja Atendimento",
+  "endereco": "Av. Tenente Coronel Duarte, 1030",
+  "bairro": "Dom Aquino",
+  "cep": "78020-450",
+  "telefone": "(65) 99276-6008",
+  "horario": "Seg. a sex., 7h30 às 17h",
+  "materiais": {
+   "Óleo de cozinha": null
+  },
+  "latitude": -15.6025912,
+  "longitude": -56.09839764
+ },
+ {
+  "nome": "Fort Atacadista - Miguel Sutil",
+  "endereco": "Av. Miguel Sutil, 3945",
+  "bairro": "Areão",
+  "cep": "78010-500",
+  "telefone": "(65) 2121-4647",
+  "horario": "Seg. a sab., 7h às 22h - dom., 8h às 20h",
+  "materiais": {
+   "Óleo de cozinha": null,
+   "Lâmpadas": null
+  },
+  "latitude": -15.60577543,
+  "longitude": -56.07934976
+ },
+ {
+  "nome": "EMEB Esmeralda Campos Fontes",
+  "endereco": "R. Bolívia, s/n",
+  "bairro": "Ribeirão da Ponte",
+  "cep": "78040-450",
+  "telefone": "(65) 3324-5124",
+  "horario": "Seg. a sex., 7h às 17h",
+  "materiais": {
+   "Óleo de cozinha": null
+  },
+  "latitude": -15.57885274,
+  "longitude": -56.11870247
+ },
+ {
+  "nome": "EMEB Quintino Pereira de Freitas",
+  "endereco": "R. Padre Emílio Francisco Reiner, 247",
+  "bairro": "Canjica",
+  "cep": "78000-000",
+  "telefone": "(65) 3313-3231",
+  "horario": "",
+  "materiais": {
+   "Óleo de cozinha": null
+  },
+  "latitude": -15.58241798,
+  "longitude": -56.07301116
+ },
+ {
+  "nome": "Canaã Ambiental",
+  "endereco": "R. Progresso, 100",
+  "bairro": "Jardim Ubata",
+  "cep": "78025-765",
+  "telefone": "(65) 3637-9033",
+  "horario": "Seg. a sex., 7h30 às 17h30 - sab., 7h30 às 11h30",
+  "materiais": {
+   "Vidro": null,
+   "PET": null,
+   "Alumínio": null
+  },
+  "latitude": -15.61840545,
+  "longitude": -56.12302206
+ },
+ {
+  "nome": "Sucatão Fernando",
+  "endereco": "Av. das Torres, 30",
+  "bairro": "Bosque da Saude",
+  "cep": "78050-200",
+  "telefone": "(65) 3653-8475",
+  "horario": "Seg. a sex., 7h às 18h - sab., 7h às 13h",
+  "materiais": {
+   "Alumínio": null
+  },
+  "latitude": -15.59036409,
+  "longitude": -56.07084308
+ },
+ {
+  "nome": "RECICLAGEM 3 AMIGOS",
+  "endereco": "Av. Archimedes Pereira Lima",
+  "bairro": "Santa Cruz",
+  "cep": "78068-600",
+  "telefone": "(65) 3634-2694",
+  "horario": "Seg. a sex., 7h30 às 11h30 - 13h às 17h - sab., 7h30 às 11h30",
+  "materiais": {
+   "Alumínio": null
+  },
+  "latitude": -15.61330361,
+  "longitude": -56.04978582
+ },
+ {
+  "nome": "Sucata 3 Amigos",
+  "endereco": "Av. Gen. Mello, 3445",
+  "bairro": "Praeiro",
+  "cep": "78015-300",
+  "telefone": "(65) 3634-2694",
+  "horario": "Seg. a sex., 7h30 às 11h30 - 13h às 17h - sab., 7h30 às 11h30",
+  "materiais": {
+   "Alumínio": null
+  },
+  "latitude": -15.62873662,
+  "longitude": -56.07469967
+ },
+ {
+  "nome": "Sucatão Imperial",
+  "endereco": "Av. Beira Rio Sul, 1112",
+  "bairro": "Jardim California",
+  "cep": "78070-305",
+  "telefone": "(65) 99974-7239",
+  "horario": "Seg. a sex., 7h às 11h - 13h às 17h - sab., 7h às 11h",
+  "materiais": {
+   "Alumínio": null
+  },
+  "latitude": -15.63003296,
+  "longitude": -56.07019756
+ },
+ {
+  "nome": "JD Sucatas",
+  "endereco": "R. Carlos Chagas",
+  "bairro": "Bosque da Saude",
+  "cep": "78050-210",
+  "telefone": "(65) 3653-6135",
+  "horario": "Seg. a sex., 7h às 18h - sab., 7h às 16h",
+  "materiais": {
+   "Alumínio": null,
+   "Vidro": null,
+   "PET": null
+  },
+  "latitude": -15.59090345,
+  "longitude": -56.07216173
+ },
+ {
+  "nome": "Sucatas K.Carvalho",
+  "endereco": "Rua bela vista Rua, Av. Amarílio de Almeida",
+  "bairro": "Poção",
+  "cep": "78015-620",
+  "telefone": "(65) 99201-6836",
+  "horario": "Seg. a sab., 8h às 22h - dom., 8h às 18h",
+  "materiais": {
+   "Alumínio": null
+  },
+  "latitude": -15.6047135,
+  "longitude": -56.08997597
+ },
+ {
+  "nome": "Central de Reciclagem CNCM",
+  "endereco": "Av. Dr. Meirelles, 2231",
+  "bairro": "Tijucal",
+  "cep": "78088-010",
+  "telefone": "(65) 3663-2327",
+  "horario": "",
+  "materiais": {
+   "Alumínio": null,
+   "Vidro": null,
+   "PET": null,
+   "Óleo de cozinha": null,
+   "Lixo Eletrônico": null
+  },
+  "latitude": -15.62422699,
+  "longitude": -56.00990074
+ },
+ {
+  "nome": "Reciclagem Paraná",
+  "endereco": "Av. Gonçalo Antunes de Barros, 1195",
+  "bairro": "Bosque da Saude II",
+  "cep": "78050-200",
+  "telefone": "(65) 3653-1898",
+  "horario": "Seg. a sex., 1h às 18h",
+  "materiais": {
+   "Alumínio": null,
+   "Vidro": null,
+   "PET": null
+  },
+  "latitude": -15.58868768,
+  "longitude": -56.06970387
+ },
+ {
+  "nome": "Coopunião",
+  "endereco": "C2P5+VCX",
+  "bairro": "Coxipó da Ponte",
+  "cep": "78058-595",
+  "telefone": "(65) 99930-5505",
+  "horario": "Seg. a sex., 7h às 17h - sab., 7h às 11h",
+  "materiais": {
+   "Alumínio": null,
+   "Vidro": null,
+   "PET": null,
+   "Lixo Eletrônico": null
+  },
+  "latitude": -15.55962093,
+  "longitude": -55.99184443
+ },
+ {
+  "nome": "Eletrocenter - Materiais Elétricos",
+  "endereco": "Av. República do Líbano, 481",
+  "bairro": "Rodoviaria Parque",
+  "cep": "78048-140",
+  "telefone": "(65) 3621-1720",
+  "horario": "Seg. a sex., 8h às 18h - sab., 8h às 15h",
+  "materiais": {
+   "Lâmpadas": null,
+   "Lixo Eletrônico": null
+  },
+  "latitude": -15.57726217,
+  "longitude": -56.08746573
+ },
+ {
+  "nome": "Fort Atacadista - Jardim Alencastro",
+  "endereco": "Av. Fernando Corrêa da Costa, 5150",
+  "bairro": "Jardim Alencastro",
+  "cep": "78085-700",
+  "telefone": "(65) 4009-0348",
+  "horario": "Seg. a sab., 7h às 22h - dom., 8h às 20h",
+  "materiais": {
+   "Lâmpadas": null,
+   "Óleo de cozinha": null,
+   "Pilhas e Baterias": null
+  },
+  "latitude": -15.63226846,
+  "longitude": -56.05153938
+ },
+ {
+  "nome": "Comper - Miguel Sutil",
+  "endereco": "Av. Miguel Sutil, 6500",
+  "bairro": "Consil",
+  "cep": "78043-305",
+  "telefone": "4004-6460",
+  "horario": "Seg. a dom., 7h às 22h",
+  "materiais": {
+   "Lâmpadas": null
+  },
+  "latitude": -15.58394185,
+  "longitude": -56.08830178
+ },
+ {
+  "nome": "Todimo Home Center - Jardim Petropolis",
+  "endereco": "Av. Carmindo de Campos, 667",
+  "bairro": "Jardim Petropolis",
+  "cep": "78070-100",
+  "telefone": "(65) 3617-5000",
+  "horario": "Seg. a sex., 8h às 18h - sab., 8h às 15h",
+  "materiais": {
+   "Lâmpadas": null
+  },
+  "latitude": -15.62084432,
+  "longitude": -56.07289363
+ },
+ {
+  "nome": "APAE Cuiabá",
+  "endereco": "R. Maj. Gama, 600",
+  "bairro": "Centro Sul",
+  "cep": "78020-170",
+  "telefone": "(65) 3322-8853",
+  "horario": "",
+  "materiais": {
+   "PET": null
+  },
+  "latitude": -15.6070887,
+  "longitude": -56.10045812
+ },
+ {
+  "nome": "Ecoponto UFMT",
+  "endereco": "R. Quarenta e Nove, 2367",
+  "bairro": "Boa Esperança",
+  "cep": "78060-900",
+  "telefone": "(65) 3615-8000",
+  "horario": "",
+  "materiais": {
+   "Vidro": null,
+   "PET": null,
+   "Alumínio": null,
+   "Lixo Eletrônico": null
+  },
+  "latitude": -15.6078776,
+  "longitude": -56.0616114
+ }
+]

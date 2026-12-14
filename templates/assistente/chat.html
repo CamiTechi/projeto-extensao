@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block titulo %}Assistente{% endblock %}
+{% block conteudo %}
+<div class="assistente">
+  <header class="assistente__topo">
+    <h1>Assistente de descarte</h1>
+    <p>Pergunte onde e como descartar, ou envie uma foto do material.</p>
+  </header>
+
+  <section class="chat" id="chat" aria-live="polite">
+    <div class="balao balao--assistente"><p class="balao__texto">Olá! O que você quer descartar?</p></div>
+    {% for m in mensagens %}
+      <div class="balao balao--{{ m.autor }}">
+        <p class="balao__texto">{{ m.texto|linebreaksbr }}</p>
+        {% if m.tipo == "sugestao" and m.status == "pendente" %}
+          <div class="balao__acoes">
+            <form method="post" action="{% url 'assistente:confirmar' m.id %}" class="form-inline">
+              {% csrf_token %}<button type="submit" class="botao">Confirmar</button>
+            </form>
+            <form method="post" action="{% url 'assistente:corrigir' m.id %}" class="form-inline form-correcao">
+              {% csrf_token %}
+              <label class="sr-only" for="categoria-{{ m.id }}">Categoria correta</label>
+              <select name="categoria" id="categoria-{{ m.id }}">
+                <option value="">Corrigir categoria...</option>
+                {% for c in correcao_form.fields.categoria.queryset %}<option value="{{ c.id }}">{{ c.nome }}</option>{% endfor %}
+              </select>
+              <button type="submit" class="botao botao--secundario">Corrigir</button>
+            </form>
+          </div>
+        {% elif m.autor == "assistente" and m.categoria and m.tipo == "texto" %}
+          <div class="balao__acoes">
+            <a class="botao botao--secundario" href="{% url 'busca:mapa' %}?categoria={{ m.categoria_id }}">Ver pontos de coleta</a>
+          </div>
+        {% elif m.tipo == "ajuda" %}
+          <div class="balao__acoes">
+            <a class="botao botao--secundario" href="{% url 'busca:mapa' %}">Ver pontos de coleta</a>
+            <a class="botao botao--secundario" href="{% url 'core:contato' %}">Falar com a equipe</a>
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </section>
+
+  <form method="post" class="assistente__atalhos">
+    {% csrf_token %}
+    <button name="texto" value="Onde descartar materiais de obra?">Materiais de obra</button>
+    <button name="texto" value="Posso jogar pilhas no lixo comum?">Pilhas</button>
+    <button name="texto" value="Onde descartar remédios vencidos?">Remédios vencidos</button>
+    <button name="texto" value="Posso jogar óleo de cozinha na pia?">Óleo de cozinha</button>
+  </form>
+
+  <form method="post" class="chat-form">
+    {% csrf_token %}
+    {{ form.texto }}
+    <button type="submit" class="botao">Enviar</button>
+  </form>
+  {{ form.texto.errors }}
+
+  <details class="assistente__foto">
+    <summary>Identificar por foto</summary>
+    <form method="post" action="{% url 'assistente:foto' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <p class="ajuda">JPG, PNG ou WEBP de até 5 MB. A foto é analisada por IA e não fica salva no site.</p>
+      {{ foto_form.foto }}
+      <button type="submit" class="botao botao--secundario">Enviar foto</button>
+    </form>
+  </details>
+
+  {% if ia_ativa %}<p class="ajuda">Assistente com IA: as respostas podem conter erros. Em caso de dúvida, consulte a prefeitura.</p>{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>var c = document.getElementById("chat"); c.scrollTop = c.scrollHeight;</script>
+<script>
+  document.querySelectorAll("form.chat-form").forEach(function (form) {
+    form.addEventListener("submit", function () {
+      var botao = form.querySelector("button[type=submit]");
+      if (botao) { botao.disabled = true; botao.textContent = "Pensando..."; }
+    });
+  });
+</script>
+{% endblock %}

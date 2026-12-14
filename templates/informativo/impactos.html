@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load icones %}{% load static %}
+{% block titulo %}Impactos Ambientais{% endblock %}
+{% block conteudo %}
+<div class="duas-colunas">
+  <div>
+    <h1>Impactos ambientais</h1>
+    <p>O descarte incorreto de resíduos vai muito além do lixo acumulado: ele compromete
+       o solo, a água, o ar e a saúde de quem vive perto desses locais. Entender esses
+       impactos ajuda a valorizar o descarte correto no dia a dia.</p>
+
+    <h2 class="subtitulo">Principais impactos</h2>
+    <div class="grade-4">
+      <div class="cartao cartao--simples">{% icone 'droplet' 'cartao__icone' %}<p>Contaminação do solo e da água</p></div>
+      <div class="cartao cartao--simples">{% icone 'wind' 'cartao__icone' %}<p>Poluição do ar e aquecimento global</p></div>
+      <div class="cartao cartao--simples">{% icone 'paw' 'cartao__icone' %}<p>Prejuízo à vida animal</p></div>
+      <div class="cartao cartao--simples">{% icone 'cross' 'cartao__icone' %}<p>Riscos à saúde humana</p></div>
+    </div>
+  </div>
+
+  <aside class="painel-lateral">
+    <h3>Você sabia?</h3>
+    <p>Uma única pilha jogada no ambiente pode contaminar milhares de litros de água.</p>
+    <p>Um litro de óleo de cozinha jogado na pia pode poluir milhares de litros de água.</p>
+  </aside>
+</div>
+
+<section>
+  <h2 class="titulo-central">Impactos por tipo de material</h2>
+  <p class="texto-suave titulo-central">Clique em um material. A barra mostra, de forma ilustrativa, o quanto o problema persiste no ambiente.</p>
+  <div class="grade-4">
+    {% for c, d in itens %}
+      <details class="cartao impacto">
+        <summary><strong>{{ c.nome }}</strong>
+          {% if d %}<span class="persistencia" aria-label="Persistência {{ d.1 }} de 5"><i style="width:{% widthratio d.1 5 100 %}%"></i></span>{% endif %}
+        </summary>
+        {% if d %}<p>{{ d.0 }}</p><p><strong>O que fazer:</strong> {{ d.2 }}</p>{% else %}<p>Prefira sempre um ponto de coleta específico.</p>{% endif %}
+      </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="cartao quiz" id="quiz" data-mitos='[{% for t, v, e in mitos %}{"t": "{{ t|escapejs }}", "v": {{ v|yesno:"true,false" }}, "e": "{{ e|escapejs }}"}{% if not forloop.last %},{% endif %}{% endfor %}]'>
+  <h2 class="titulo-central">Mito ou verdade?</h2>
+  <p class="quiz__pergunta" id="quiz-pergunta"></p>
+  <div class="quiz__botoes" id="quiz-botoes">
+    <button type="button" class="botao" data-resp="true">Verdade</button>
+    <button type="button" class="botao botao--secundario" data-resp="false">Mito</button>
+  </div>
+  <p class="quiz__retorno" id="quiz-retorno" aria-live="polite"></p>
+  <button type="button" class="botao botao--secundario" id="quiz-proxima" hidden>Próxima</button>
+</section>
+
+<section class="faixa-cta">
+  {% icone 'leaf' 'faixa-cta__icone' %}
+  <p>Pequenas escolhas no descarte fazem uma grande diferença para o planeta.</p>
+  <a class="botao botao--claro" href="{% url 'busca:mapa' %}">Encontrar ponto de coleta</a>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/impactos.js' %}"></script>
+{% endblock %}

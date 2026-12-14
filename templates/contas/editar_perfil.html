@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load avatares %}
+{% block titulo %}Editar perfil{% endblock %}
+{% block conteudo %}
+<div class="layout-conta">
+  {% include "contas/_sidebar_perfil.html" with ativo="editar_perfil" %}
+  <div>
+    <h1>Editar perfil</h1>
+    <p class="texto-suave">Atualize suas informações pessoais</p>
+    <div class="cartao cartao--formulario">
+      <form method="post" class="formulario" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="campo campo--foto">
+          <div class="avatar-grande">{% avatar user %}</div>
+          <div>
+            <label for="{{ form.foto.id_for_label }}">{{ form.foto.label }}</label>
+            {{ form.foto }}
+            <p class="ajuda">JPG, PNG ou WebP, até 3 MB. A imagem é recortada em quadrado.</p>
+            {{ form.foto.errors }}
+            {% if perfil.foto %}
+              <label class="rotulo-checkbox">{{ form.remover_foto }} {{ form.remover_foto.label }}</label>
+            {% endif %}
+          </div>
+        </div>
+        {% for campo in form %}
+          {% if campo.name != "foto" and campo.name != "remover_foto" %}
+            {% if campo.name == "perfil_publico" %}
+              <div class="campo">
+                <label class="rotulo-checkbox">{{ campo }} {{ campo.label }}</label>
+                <p class="ajuda">Seu e-mail e telefone nunca aparecem para outras pessoas.</p>
+                {{ campo.errors }}
+              </div>
+            {% else %}
+              <div class="campo">
+                <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+                {{ campo }}
+                {{ campo.errors }}
+              </div>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+        <div class="acoes-formulario">
+          <a class="botao botao--secundario" href="{% url 'contas:visao_geral' %}">Cancelar</a>
+          <button type="submit" class="botao">Salvar alterações</button>
+        </div>
+      </form>
+      <hr class="separador">
+      <p><a href="{% url 'contas:alterar_senha' %}">Alterar minha senha</a></p>
+      <p><a class="link-perigo" href="{% url 'contas:excluir_conta' %}">Excluir minha conta</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

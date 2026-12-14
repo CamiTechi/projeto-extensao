@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static icones avatares %}
+{% block titulo %}{{ ponto.nome }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endblock %}
+{% block conteudo %}
+<p><a class="link-voltar" href="{% url 'busca:mapa' %}">← voltar ao mapa</a></p>
+<div class="lista-cabecalho">
+  <h1>{{ ponto.nome }}</h1>
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'contas:alternar_favorito' ponto.id %}" class="form-inline">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.path }}">
+      <button type="submit" class="botao botao--secundario botao-favorito" aria-pressed="{% if eh_favorito %}true{% else %}false{% endif %}">
+        {% icone 'heart' %} {% if eh_favorito %}Nos favoritos{% else %}Favoritar{% endif %}
+      </button>
+    </form>
+  {% else %}
+    <a class="botao botao--secundario botao-favorito" href="{% url 'contas:login' %}?next={{ request.path }}">{% icone 'heart' %} Entre para favoritar</a>
+  {% endif %}
+</div>
+{% if media %}
+  <p>{% include "busca/_estrelas.html" with nota=media_inteira %} <strong>{{ media|floatformat:1 }}</strong>
+     <span class="texto-suave">({{ total_avaliacoes }} avaliaç{{ total_avaliacoes|pluralize:"ão,ões" }})</span></p>
+{% endif %}
+
+<div class="duas-colunas duas-colunas--33">
+  <div>
+    <div class="cartao">
+      <dl class="resumo">
+        <dt>Endereço</dt><dd>{{ ponto.endereco }}{% if ponto.bairro %} — {{ ponto.bairro }}{% endif %}{% if ponto.cep %} (CEP {{ ponto.cep }}){% endif %}</dd>
+        <dt>Horário</dt><dd>{{ ponto.horario|default:"Não informado" }}</dd>
+        <dt>Contato</dt><dd>{{ ponto.telefone|default:"Não informado" }}</dd>
+        <dt>Atualizado em</dt><dd>{{ ponto.atualizado_em|date:"d/m/Y" }}</dd>
+      </dl>
+    </div>
+
+    <h2 class="subtitulo">Materiais aceitos</h2>
+    <div class="cartao">
+      {% for categoria, materiais in por_categoria.items %}
+        <p><strong>{{ categoria.nome }}:</strong> {{ materiais|join:", " }}</p>
+      {% empty %}
+        <p class="texto-suave">Nenhum material cadastrado para este ponto.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div>
+    <div id="mapa-detalhe" class="mapa-pontos" data-lat="{{ ponto.latitude|stringformat:'f' }}"
+         data-lng="{{ ponto.longitude|stringformat:'f' }}" aria-label="Localização do ponto"></div>
+    <p><a href="https://www.openstreetmap.org/?mlat={{ ponto.latitude|stringformat:'f' }}&amp;mlon={{ ponto.longitude|stringformat:'f' }}#map=17/{{ ponto.latitude|stringformat:'f' }}/{{ ponto.longitude|stringformat:'f' }}"
+          target="_blank" rel="noopener">Abrir no OpenStreetMap</a></p>
+  </div>
+</div>
+
+<section id="comunidade">
+  <h2 class="subtitulo">O que a comunidade diz</h2>
+  <div class="cartao">
+    {% for a in avaliacoes %}
+      <div class="avaliacao-comunidade">
+        <div class="avaliacao-comunidade__autor">
+          {% if a.autor_publico %}
+            <span class="avatar-pequeno">{% avatar a.usuario %}</span>
+            <strong><a href="{% url 'contas:perfil_publico' a.usuario_id %}">{{ a.usuario.first_name|default:"Usuário" }}</a></strong>
+          {% else %}
+            <span class="avatar-pequeno" aria-hidden="true">?</span>
+            <strong>{% if a.eh_minha %}Você{% else %}Anônimo{% endif %}</strong>
+          {% endif %}
+          {% include "busca/_estrelas.html" with nota=a.nota %}
+          <span class="texto-suave">{{ a.atualizada_em|date:"d/m/Y" }}</span>
+        </div>
+        {% if a.comentario %}<p>{{ a.comentario }}</p>{% endif %}
+      </div>
+    {% empty %}
+      <p class="texto-suave">Ainda não há avaliações para este ponto. Seja a primeira pessoa a avaliar!</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="avaliar">
+  <h2 class="subtitulo">Avaliar este ponto</h2>
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'busca:avaliar' ponto.id %}" class="formulario cartao">
+      {% csrf_token %}
+      {% if minha_avaliacao %}<p class="texto-suave">Você já avaliou este ponto. Pode atualizar sua avaliação abaixo.</p>{% endif %}
+      <div class="campo">
+        <label>{{ form.nota.label }}</label>
+        <div class="opcoes-nota">{{ form.nota }}</div>
+        {{ form.nota.errors }}
+      </div>
+      <div class="campo">
+        <label for="{{ form.comentario.id_for_label }}">{{ form.comentario.label }}</label>
+        {{ form.comentario }}
+        {{ form.comentario.errors }}
+      </div>
+      <button type="submit" class="botao">{% if minha_avaliacao %}Atualizar avaliação{% else %}Enviar avaliação{% endif %}</button>
+    </form>
+  {% else %}
+    <p><a href="{% url 'contas:login' %}?next={{ request.path }}">Entre na sua conta</a> ou
+       <a href="{% url 'contas:cadastro' %}">crie uma conta</a> para avaliar e comentar.</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+<script>
+(function () {
+  var el = document.getElementById("mapa-detalhe");
+  var lat = parseFloat(el.dataset.lat), lng = parseFloat(el.dataset.lng);
+  var mapa = L.map(el).setView([lat, lng], 16);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    referrerPolicy: "strict-origin-when-cross-origin",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(mapa);
+  L.marker([lat, lng]).addTo(mapa);
+})();
+</script>
+{% endblock %}

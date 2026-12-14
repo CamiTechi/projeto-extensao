@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load icones avatares %}
+{% block titulo %}{{ pessoa.first_name|default:"Perfil" }}{% endblock %}
+{% block conteudo %}
+<div class="cartao cartao--perfil">
+  <div>
+    <h1>{{ pessoa.first_name|default:"Usuário" }}</h1>
+    {% if perfil.bairro %}<p class="texto-suave">{% icone 'pin' 'icone--texto' %} {{ perfil.bairro }}, Cuiabá</p>{% endif %}
+    {% if perfil.bio %}<p>{{ perfil.bio }}</p>{% endif %}
+    <p class="texto-suave">Na comunidade desde {{ pessoa.date_joined|date:"F \d\e Y" }} · {{ avaliacoes|length }} avaliaç{{ avaliacoes|length|pluralize:"ão,ões" }}</p>
+    {% if eh_dono %}
+      {% if not perfil.perfil_publico %}<p class="aviso">Seu perfil está privado: só você vê esta página.</p>{% endif %}
+      <p><a class="botao botao--secundario" href="{% url 'contas:editar_perfil' %}">Editar meu perfil</a></p>
+    {% endif %}
+  </div>
+  <div class="avatar-grande">{% avatar pessoa %}</div>
+</div>
+
+<h2 class="subtitulo">Avaliações</h2>
+<div class="lista-pontos">
+  {% for a in avaliacoes %}
+    <div class="linha-ponto">
+      <div class="linha-ponto__info">
+        <strong><a href="{% url 'busca:detalhe' a.ponto.id %}">{{ a.ponto.nome }}</a></strong>
+        {% if a.comentario %}<span>{{ a.comentario }}</span>{% endif %}
+      </div>
+      <div class="linha-ponto__estrelas">{% include "busca/_estrelas.html" with nota=a.nota %}</div>
+      <span class="texto-suave">{{ a.atualizada_em|date:"d/m/Y" }}</span>
+    </div>
+  {% empty %}
+    <div class="cartao"><p>Esta pessoa ainda não avaliou nenhum ponto de coleta.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

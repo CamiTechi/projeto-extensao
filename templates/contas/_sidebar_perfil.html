@@ -1,0 +1,9 @@
+<nav class="sidebar-perfil" aria-label="Minha conta">
+  <p class="sidebar-perfil__titulo">Minha conta</p>
+  <ul>
+    <li><a href="{% url 'contas:visao_geral' %}" {% if ativo == 'visao_geral' %}class="ativo"{% endif %}>Visão geral</a></li>
+    <li><a href="{% url 'contas:editar_perfil' %}" {% if ativo == 'editar_perfil' %}class="ativo"{% endif %}>Editar perfil</a></li>
+    <li><a href="{% url 'contas:minhas_avaliacoes' %}" {% if ativo == 'minhas_avaliacoes' %}class="ativo"{% endif %}>Minhas avaliações</a></li>
+    <li><a href="{% url 'contas:locais_favoritos' %}" {% if ativo == 'locais_favoritos' %}class="ativo"{% endif %}>Locais favoritos</a></li>
+  </ul>
+</nav>
