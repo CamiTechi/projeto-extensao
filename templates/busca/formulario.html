@@ -1,5 +1,8 @@
 {% extends "base.html" %}
+<<<<<<< HEAD
 {% load icones %}
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 {% load static %}
 {% block titulo %}Pontos de coleta{% endblock %}
 {% block conteudo %}
@@ -25,7 +28,11 @@
 
   <fieldset class="campo">
     <legend>Sua localização</legend>
+<<<<<<< HEAD
     <button type="button" class="botao botao--secundario" id="btn-localizacao">{% icone 'pin' 'icone--texto' %} Usar minha localização atual</button>
+=======
+    <button type="button" class="botao botao--secundario" id="btn-localizacao">📍 Usar minha localização atual</button>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
     <p id="status-localizacao" class="ajuda" role="status"></p>
     {{ form.latitude }}{{ form.longitude }}
     <p class="ajuda">ou</p>

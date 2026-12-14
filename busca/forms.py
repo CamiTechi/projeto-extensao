@@ -4,8 +4,11 @@ from django import forms
 
 from residuos.models import Categoria, Material
 
+<<<<<<< HEAD
 from .models import Avaliacao
 
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 
 class BuscaForm(forms.Form):
     """US08 (categoria + material) e US09 (localização atual ou CEP)."""
@@ -55,6 +58,7 @@ class BuscaForm(forms.Form):
         if tem_coordenadas and not (-90 <= lat <= 90 and -180 <= lng <= 180):
             raise forms.ValidationError("Coordenadas de localização inválidas.")
         return dados
+<<<<<<< HEAD
 
 
 class AvaliacaoForm(forms.ModelForm):
@@ -80,3 +84,5 @@ class AvaliacaoForm(forms.ModelForm):
 
     def clean_comentario(self):
         return self.cleaned_data["comentario"].strip()
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b

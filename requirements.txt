@@ -1,3 +1,6 @@
 Django>=6.1,<6.2
+<<<<<<< HEAD
 requests>=2.31
 Pillow>=10.0
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b

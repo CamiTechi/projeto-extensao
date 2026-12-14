@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from datetime import timedelta
 
 from django.conf import settings
@@ -17,6 +18,13 @@ MAX_FOTOS_POR_SESSAO = 10
 
 def _limite_ia_por_hora():
     return getattr(settings, "IA_MAX_MENSAGENS_POR_HORA", 30)
+=======
+from django.shortcuts import redirect, render
+
+from .forms import MensagemForm
+from .models import Mensagem
+from .services import responder
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 
 
 def _chave_sessao(request):
@@ -25,6 +33,7 @@ def _chave_sessao(request):
     return request.session.session_key
 
 
+<<<<<<< HEAD
 def _assistente(chave, texto, **extras):
     return Mensagem.objects.create(session_key=chave, autor=Mensagem.AUTOR_ASSISTENTE, texto=texto, **extras)
 
@@ -33,12 +42,15 @@ def _usuario(chave, texto, **extras):
     return Mensagem.objects.create(session_key=chave, autor=Mensagem.AUTOR_USUARIO, texto=texto, **extras)
 
 
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 def chat(request):
     chave = _chave_sessao(request)
     if request.method == "POST":
         form = MensagemForm(request.POST)
         if form.is_valid():
             texto = form.cleaned_data["texto"]
+<<<<<<< HEAD
             historico = list(
                 Mensagem.objects.filter(session_key=chave).values_list("autor", "texto")
             )[-ia.MAX_MENSAGENS_HISTORICO:]
@@ -153,3 +165,14 @@ def corrigir(request, mensagem_id):
     _usuario(chave, f"Na verdade é: {categoria.nome}.")
     _assistente(chave, texto_da_orientacao(categoria, corrigida=True), categoria=categoria)
     return redirect("assistente:chat")
+=======
+            Mensagem.objects.create(session_key=chave, autor=Mensagem.AUTOR_USUARIO, texto=texto)
+            Mensagem.objects.create(
+                session_key=chave, autor=Mensagem.AUTOR_ASSISTENTE, texto=responder(texto)
+            )
+            return redirect("assistente:chat")
+    else:
+        form = MensagemForm()
+    mensagens = Mensagem.objects.filter(session_key=chave)
+    return render(request, "assistente/chat.html", {"form": form, "mensagens": mensagens})
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block titulo %}Assistente{% endblock %}
 {% block conteudo %}
+<<<<<<< HEAD
 <div class="assistente">
   <header class="assistente__topo">
     <h1>Assistente de descarte</h1>
@@ -79,4 +80,23 @@
     });
   });
 </script>
+=======
+<h1>Assistente de descarte</h1>
+<p class="texto-suave">Tire suas dúvidas sobre como descartar resíduos.</p>
+
+<section class="chat" aria-live="polite">
+  {% for m in mensagens %}
+    <div class="balao balao--{{ m.autor }}">{{ m.texto }}</div>
+  {% empty %}
+    <p class="ajuda">Nenhuma mensagem ainda. Envie sua primeira pergunta!</p>
+  {% endfor %}
+</section>
+
+<form method="post" class="chat-form">
+  {% csrf_token %}
+  {{ form.texto }}
+  <button type="submit" class="botao">Enviar</button>
+</form>
+{{ form.texto.errors }}
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 {% endblock %}

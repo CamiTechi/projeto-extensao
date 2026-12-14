@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
@@ -63,3 +64,19 @@ class Avaliacao(models.Model):
 
     def __str__(self):
         return f"{self.usuario} → {self.ponto} ({self.nota}/5)"
+=======
+from django.db import models
+
+# Create your models here.
+
+class PontoColeta(models.Model):
+    nome = models.CharField(max_length=150)
+    endereco = models.CharField(max_length=255)
+    cep = models.CharField(max_length=9, blank=True)
+    horario = models.CharField(max_length=120, blank=True)
+    telefone = models.CharField(max_length=30, blank=True)
+    latitude = models.FloatField()
+    longitude = models.FloatField()
+    materiais = models.ManyToManyField("residuos.Material", related_name="pontos")
+    ativo = models.BooleanField(default=True)
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b

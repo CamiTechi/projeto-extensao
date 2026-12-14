@@ -1,5 +1,8 @@
 {% extends "base.html" %}
+<<<<<<< HEAD
 {% load icones %}
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 {% block titulo %}Cuidados no Descarte{% endblock %}
 {% block conteudo %}
 <div class="duas-colunas">
@@ -17,6 +20,7 @@
 
 <div class="duas-colunas duas-colunas--33">
   <div class="cartao cartao--info">
+<<<<<<< HEAD
     <h3>{% icone 'info' 'icone--texto' %} Dicas gerais para todos os materiais</h3>
     <div class="grade-4 grade-4--icones">
       <div>{% icone 'scissors' 'icone-dica' %}<p>Separe os resíduos</p></div>
@@ -27,11 +31,24 @@
   </div>
   <div class="cartao cartao--alerta">
     <h3>{% icone 'alert' 'icone--texto' %} Atenção</h3>
+=======
+    <h3>ℹ Dicas gerais para todos os materiais</h3>
+    <div class="grade-4 grade-4--icones">
+      <div><span class="icone-dica">✂</span><p>Separe os resíduos</p></div>
+      <div><span class="icone-dica">🧽</span><p>Limpe quando possível</p></div>
+      <div><span class="icone-dica">📦</span><p>Armazene com cuidado</p></div>
+      <div><span class="icone-dica">📍</span><p>Descarte no local certo</p></div>
+    </div>
+  </div>
+  <div class="cartao cartao--alerta">
+    <h3>⚠ Atenção</h3>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
     <p>Nunca descarte pilhas, lâmpadas ou remédios vencidos no lixo comum ou na pia —
        esses materiais exigem pontos de coleta específicos.</p>
   </div>
 </div>
 
+<<<<<<< HEAD
 <section class="cartao">
   <h2 class="titulo-central">Checklist antes de sair de casa</h2>
   <ul class="checklist">
@@ -49,6 +66,16 @@
       <div class="cartao {% if forloop.counter > 4 %}oculto-inicial{% endif %}">
         <h4>{{ c.nome }}</h4>
         <p>{{ texto }}</p>
+=======
+<section>
+  <h2 class="titulo-central">Cuidado específico por tipo de material</h2>
+  <div class="grade-4" id="grade-cuidados">
+    {% for c in categorias %}
+      <div class="cartao {% if forloop.counter > 4 %}oculto-inicial{% endif %}">
+        <h4>{{ c.nome }}</h4>
+        <p>Manuseie com atenção e leve a um ponto de coleta específico para {{ c.nome|lower }}.
+           Consulte a página "Como descartar" para orientações detalhadas.</p>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
       </div>
     {% endfor %}
   </div>
@@ -56,7 +83,11 @@
 </section>
 
 <section class="faixa-cta">
+<<<<<<< HEAD
   {% icone 'leaf' 'faixa-cta__icone' %}
+=======
+  <span class="faixa-cta__icone">🌱</span>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
   <p>Cuidar do descarte é cuidar do planeta.</p>
   <a class="botao botao--claro" href="{% url 'busca:mapa' %}">Encontrar ponto de coleta</a>
 </section>

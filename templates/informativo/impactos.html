@@ -1,5 +1,8 @@
 {% extends "base.html" %}
+<<<<<<< HEAD
 {% load icones %}{% load static %}
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 {% block titulo %}Impactos Ambientais{% endblock %}
 {% block conteudo %}
 <div class="duas-colunas">
@@ -11,22 +14,37 @@
 
     <h2 class="subtitulo">Principais impactos</h2>
     <div class="grade-4">
+<<<<<<< HEAD
       <div class="cartao cartao--simples">{% icone 'droplet' 'cartao__icone' %}<p>Contaminação do solo e da água</p></div>
       <div class="cartao cartao--simples">{% icone 'wind' 'cartao__icone' %}<p>Poluição do ar e aquecimento global</p></div>
       <div class="cartao cartao--simples">{% icone 'paw' 'cartao__icone' %}<p>Prejuízo à vida animal</p></div>
       <div class="cartao cartao--simples">{% icone 'cross' 'cartao__icone' %}<p>Riscos à saúde humana</p></div>
+=======
+      <div class="cartao cartao--simples"><span class="cartao__icone">💧</span><p>Contaminação do solo e da água</p></div>
+      <div class="cartao cartao--simples"><span class="cartao__icone">🏭</span><p>Poluição do ar e aquecimento global</p></div>
+      <div class="cartao cartao--simples"><span class="cartao__icone">🐦</span><p>Prejuízo à vida animal</p></div>
+      <div class="cartao cartao--simples"><span class="cartao__icone">🩺</span><p>Riscos à saúde humana</p></div>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
     </div>
   </div>
 
   <aside class="painel-lateral">
     <h3>Você sabia?</h3>
+<<<<<<< HEAD
     <p>Uma única pilha jogada no ambiente pode contaminar milhares de litros de água.</p>
     <p>Um litro de óleo de cozinha jogado na pia pode poluir milhares de litros de água.</p>
+=======
+    <p>Uma única pilha pode contaminar até 20 mil litros de água se descartada
+       incorretamente no solo.</p>
+    <p>Um litro de óleo de cozinha jogado na pia pode poluir cerca de 1 milhão de
+       litros de água.</p>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
   </aside>
 </div>
 
 <section>
   <h2 class="titulo-central">Impactos por tipo de material</h2>
+<<<<<<< HEAD
   <p class="texto-suave titulo-central">Clique em um material. A barra mostra, de forma ilustrativa, o quanto o problema persiste no ambiente.</p>
   <div class="grade-4">
     {% for c, d in itens %}
@@ -36,10 +54,21 @@
         </summary>
         {% if d %}<p>{{ d.0 }}</p><p><strong>O que fazer:</strong> {{ d.2 }}</p>{% else %}<p>Prefira sempre um ponto de coleta específico.</p>{% endif %}
       </details>
+=======
+  <div class="grade-4">
+    {% for c in categorias %}
+      <div class="cartao">
+        <h4>{{ c.nome }}</h4>
+        <p>Quando descartado incorretamente, este material pode levar décadas para se
+           decompor ou liberar substâncias nocivas ao ambiente. Prefira sempre um ponto
+           de coleta específico.</p>
+      </div>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
     {% endfor %}
   </div>
 </section>
 
+<<<<<<< HEAD
 <section class="cartao quiz" id="quiz" data-mitos='[{% for t, v, e in mitos %}{"t": "{{ t|escapejs }}", "v": {{ v|yesno:"true,false" }}, "e": "{{ e|escapejs }}"}{% if not forloop.last %},{% endif %}{% endfor %}]'>
   <h2 class="titulo-central">Mito ou verdade?</h2>
   <p class="quiz__pergunta" id="quiz-pergunta"></p>
@@ -53,10 +82,17 @@
 
 <section class="faixa-cta">
   {% icone 'leaf' 'faixa-cta__icone' %}
+=======
+<section class="faixa-cta">
+  <span class="faixa-cta__icone">🌱</span>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
   <p>Pequenas escolhas no descarte fazem uma grande diferença para o planeta.</p>
   <a class="botao botao--claro" href="{% url 'busca:mapa' %}">Encontrar ponto de coleta</a>
 </section>
 {% endblock %}
+<<<<<<< HEAD
 {% block scripts %}
 <script src="{% static 'js/impactos.js' %}"></script>
 {% endblock %}
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b

@@ -1,13 +1,20 @@
 from django import forms
 
+<<<<<<< HEAD
 from residuos.models import Categoria
 
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 
 class MensagemForm(forms.Form):
     texto = forms.CharField(
         max_length=1000,
         widget=forms.TextInput(
+<<<<<<< HEAD
             attrs={"placeholder": "Digite sua dúvida ou descreva o material...", "autocomplete": "off"}
+=======
+            attrs={"placeholder": "Digite sua dúvida sobre descarte...", "autocomplete": "off"}
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
         ),
         error_messages={"required": "Digite uma mensagem antes de enviar."},
     )
@@ -17,6 +24,7 @@ class MensagemForm(forms.Form):
         if not texto:
             raise forms.ValidationError("Digite uma mensagem antes de enviar.")
         return texto
+<<<<<<< HEAD
 
 
 class FotoForm(forms.Form):
@@ -33,3 +41,5 @@ class CorrecaoForm(forms.Form):
         empty_label="Escolha a categoria correta",
         error_messages={"required": "Escolha a categoria correta."},
     )
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b

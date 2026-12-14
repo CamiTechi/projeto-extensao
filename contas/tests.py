@@ -1,5 +1,9 @@
 from django.contrib.auth import get_user_model
+<<<<<<< HEAD
 from django.test import Client, TestCase
+=======
+from django.test import TestCase
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 from django.urls import reverse
 
 User = get_user_model()
@@ -98,6 +102,7 @@ class PerfilTests(TestCase):
                      "contas:minhas_avaliacoes", "contas:locais_favoritos"]:
             html = self.client.get(reverse(nome)).content.decode()
             self.assertIn("Minha conta", html, nome)
+<<<<<<< HEAD
 
 
 class EditarPerfilTests(TestCase):
@@ -549,3 +554,5 @@ class ExcluirContaTests(MediaTemporariaMixin, TestCase):
         self.assertFalse(os.path.exists(caminho))
         self.assertNotIn("_auth_user_id", self.client.session)
         self.assertEqual(PontoColeta.objects.count(), 1)  # o ponto continua
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b

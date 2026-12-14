@@ -8,6 +8,7 @@ class Mensagem(models.Model):
     AUTOR_ASSISTENTE = "assistente"
     AUTORES = [(AUTOR_USUARIO, "Usuário"), (AUTOR_ASSISTENTE, "Assistente")]
 
+<<<<<<< HEAD
     TIPO_TEXTO = "texto"
     TIPO_SUGESTAO = "sugestao"  # categoria sugerida, aguardando confirmar/corrigir
     TIPO_AJUDA = "ajuda"        # não soube responder: mostra atalhos (contato / mapa)
@@ -39,6 +40,11 @@ class Mensagem(models.Model):
     status = models.CharField(max_length=10, choices=STATUS, blank=True, default="")
     origem = models.CharField(max_length=5, blank=True, default="")
     confianca = models.CharField(max_length=5, blank=True, default="")
+=======
+    session_key = models.CharField(max_length=40, db_index=True)
+    autor = models.CharField(max_length=10, choices=AUTORES)
+    texto = models.TextField(max_length=1000)
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
     criada_em = models.DateTimeField(auto_now_add=True)
 
     class Meta:

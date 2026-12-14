@@ -1,5 +1,8 @@
 {% extends "base.html" %}
+<<<<<<< HEAD
 {% load avatares %}
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 {% block titulo %}Editar perfil{% endblock %}
 {% block conteudo %}
 <div class="layout-conta">
@@ -7,6 +10,7 @@
   <div>
     <h1>Editar perfil</h1>
     <p class="texto-suave">Atualize suas informações pessoais</p>
+<<<<<<< HEAD
     <div class="cartao cartao--formulario">
       <form method="post" class="formulario" enctype="multipart/form-data">
         {% csrf_token %}
@@ -49,6 +53,21 @@
       <p><a href="{% url 'contas:alterar_senha' %}">Alterar minha senha</a></p>
       <p><a class="link-perigo" href="{% url 'contas:excluir_conta' %}">Excluir minha conta</a></p>
     </div>
+=======
+    <div class="cartao cartao--perfil">
+      <form class="formulario">
+        <div class="campo"><label>Nome completo</label><input type="text" value="{{ user.first_name }}" disabled></div>
+        <div class="campo"><label>E-mail</label><input type="email" value="{{ user.email }}" disabled></div>
+        <div class="campo"><label>Telefone (opcional)</label><input type="text" disabled></div>
+        <div class="acoes-formulario">
+          <button type="button" class="botao botao--secundario" disabled>Cancelar</button>
+          <button type="button" class="botao" disabled>Salvar alterações</button>
+        </div>
+      </form>
+      <div class="avatar-grande" aria-hidden="true">👤</div>
+    </div>
+    <p class="aviso aviso--previa">Edição de perfil em prévia — a funcionalidade completa chega na próxima sprint.</p>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
   </div>
 </div>
 {% endblock %}

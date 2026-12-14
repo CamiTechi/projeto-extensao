@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from django.conf import settings
 from django.db import models
 
@@ -41,3 +42,8 @@ class Favorito(models.Model):
 
     def __str__(self):
         return f"{self.usuario} ♥ {self.ponto}"
+=======
+from django.db import models
+
+# Create your models here.
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b

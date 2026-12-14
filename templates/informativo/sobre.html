@@ -1,27 +1,50 @@
 {% extends "base.html" %}
+<<<<<<< HEAD
 {% load icones %}
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 {% block titulo %}Sobre Nós{% endblock %}
 {% block conteudo %}
 <div class="duas-colunas">
   <div>
     <h1>Sobre nós</h1>
+<<<<<<< HEAD
     <p>Somos um grupo de estudantes de Engenharia da Computação que criou o EcoDescarte como
+=======
+    <p>Somos um grupo de estudantes de Engenharia da Computação que criou o DescarteAqui como
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
        projeto de extensão universitária, unindo tecnologia e educação ambiental para facilitar
        o descarte correto de resíduos no dia a dia.</p>
 
     <div class="grade-3">
       <div class="cartao">
+<<<<<<< HEAD
         <h3>{% icone 'bulb' 'icone--texto' %} Como surgiu</h3>
         <p>Percebemos que muita gente não sabe onde descartar pilhas, eletrônicos e outros
            resíduos, e acaba jogando tudo no lixo comum por falta de informação acessível.</p>
       </div>
       <div class="cartao">
         <h3>{% icone 'target' 'icone--texto' %} Nossos objetivos</h3>
+=======
+        <h3>💡 Como surgiu</h3>
+        <p>Percebemos que muita gente não sabe onde descartar pilhas, eletrônicos e outros
+           resíduos, e acaba jogando tudo no lixo comum por falta de informação acessível.
+           Conversando com nossa professora de Ciências do Ambiente, surgiu a ideia de criar
+           um site que conectasse moradores aos pontos de coleta corretos para cada tipo de material.</p>
+          </p>
+      </div>
+      <div class="cartao">
+        <h3>🎯 Nossos objetivos</h3>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
         <p>Facilitar a busca por pontos de coleta próximos e orientar sobre o descarte
            correto de cada tipo de material, de forma simples e rápida.</p>
       </div>
       <div class="cartao">
+<<<<<<< HEAD
         <h3>{% icone 'heart' 'icone--texto' %} Nossos valores</h3>
+=======
+        <h3>❤ Nossos valores</h3>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
         <p>Sustentabilidade, transparência e acessibilidade — informação clara para qualquer
            pessoa, em qualquer lugar.</p>
       </div>
@@ -30,6 +53,7 @@
 
   <aside class="painel-lateral">
     <h2>Sobre o projeto</h2>
+<<<<<<< HEAD
     <p>O EcoDescarte nasceu na disciplina de Extensão I, com o objetivo de aplicar
        conhecimentos de engenharia de software a um problema real de sustentabilidade.</p>
 
@@ -38,12 +62,23 @@
        requisitos, design, desenvolvimento e testes.</p>
 
     <h3>{% icone 'leaf' 'icone--texto' %} Impacto</h3>
+=======
+    <p>O DescarteAqui nasceu na disciplina de Extensão I, com o objetivo de aplicar
+       conhecimentos de engenharia de software a um problema real de sustentabilidade.</p>
+
+    <h3>👥 Quem somos</h3>
+    <p>Somos Camila, Bruno e Danilo, uma equipe de estudantes responsável por todo o ciclo do projeto: levantamento de
+       requisitos, design, desenvolvimento e testes.</p>
+
+    <h3>🌱 Impacto</h3>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
     <p>Queremos reduzir o descarte incorreto de resíduos na nossa região, conectando
        moradores aos pontos de coleta certos para cada material.</p>
   </aside>
 </div>
 
 <section>
+<<<<<<< HEAD
   <h2 class="titulo-central">Quem faz o projeto</h2>
   <div class="equipe">
     {% for nome, iniciais in integrantes %}
@@ -75,10 +110,29 @@
     </div>
     <div class="cartao cartao--simples">
       {% icone 'star' 'cartao__icone' %}
+=======
+  <h2 class="titulo-central">O que o site oferece?</h2>
+  <div class="grade-4">
+    <div class="cartao cartao--simples">
+      <span class="cartao__icone">📍</span>
+      <p>Busca por pontos de coleta próximos</p>
+    </div>
+    <div class="cartao cartao--simples">
+      <span class="cartao__icone">📚</span>
+      <p>Informações sobre diferentes resíduos</p>
+    </div>
+    <div class="cartao cartao--simples">
+      <span class="cartao__icone">💬</span>
+      <p>Assistente para dúvidas sobre descarte</p>
+    </div>
+    <div class="cartao cartao--simples">
+      <span class="cartao__icone">⭐</span>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
       <p>Avaliações e comentários dos usuários</p>
     </div>
   </div>
 </section>
+<<<<<<< HEAD
 <section>
   <h2 class="titulo-central">Perguntas frequentes</h2>
   <div class="faq">
@@ -95,4 +149,6 @@ document.querySelectorAll("[data-contar]").forEach(function (el) {
   var t = setInterval(function () { n = Math.min(alvo, n + passo); el.textContent = n; if (n >= alvo) clearInterval(t); }, 25);
 });
 </script>
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 {% endblock %}

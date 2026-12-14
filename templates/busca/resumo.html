@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Resumo da busca{% endblock %}
+{% block conteudo %}
+<h1>Busca registrada</h1>
+<div class="cartao">
+  <dl class="resumo">
+    <dt>Categoria</dt><dd>{{ categoria.nome }}</dd>
+    <dt>Material</dt><dd>{{ material.nome }}</dd>
+    <dt>Localização</dt>
+    <dd>{% if usa_localizacao_atual %}Localização atual do dispositivo{% else %}CEP {{ cep }}{% endif %}</dd>
+  </dl>
+</div>
+<p class="aviso aviso--previa">A lista de pontos de coleta próximos será exibida aqui a partir da próxima etapa do projeto — enquanto isso, veja a <a href="{% url 'busca:mapa' %}">prévia do mapa</a>.</p>
+<p><a class="botao botao--secundario" href="{% url 'busca:formulario' %}">Fazer nova busca</a></p>
+{% endblock %}

@@ -1,7 +1,11 @@
 {% extends "base.html" %}
+<<<<<<< HEAD
 {% load icones static %}
 {% block titulo %}Início{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endblock %}
+=======
+{% block titulo %}Início{% endblock %}
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 {% block conteudo %}
 <section class="hero">
   <div class="hero__texto">
@@ -9,14 +13,19 @@
     <p>Descarte corretamente e ajude a criar um mundo mais sustentável.</p>
     <a class="botao botao--claro" href="{% url 'busca:mapa' %}">Ver pontos de coleta</a>
   </div>
+<<<<<<< HEAD
   <div class="hero__mapa" id="mapa-inicio" aria-label="Mapa com os pontos de coleta"
        data-url-pontos="{% url 'busca:api_pontos' %}"
        data-lat="{{ centro_lat|stringformat:'f' }}" data-lng="{{ centro_lng|stringformat:'f' }}" data-zoom="{{ zoom }}"></div>
+=======
+  <div class="hero__imagem" aria-hidden="true"></div>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 </section>
 
 <section class="secao-como-funciona">
   <h2 class="titulo-central">Como funciona?</h2>
   <div class="passos">
+<<<<<<< HEAD
     <div class="passo">{% icone 'search' 'passo__icone' %}<h4>Escolha a categoria</h4><p>Selecione o tipo de material que deseja descartar</p></div>
     <span class="passo__seta">›</span>
     <div class="passo">{% icone 'pin' 'passo__icone' %}<h4>Informe a localização</h4><p>Use sua localização atual ou o CEP</p></div>
@@ -24,6 +33,15 @@
     <div class="passo">{% icone 'list' 'passo__icone' %}<h4>Veja pontos próximos</h4><p>Confira os pontos de coleta mais próximos de você</p></div>
     <span class="passo__seta">›</span>
     <div class="passo">{% icone 'check' 'passo__icone' %}<h4>Descarte corretamente</h4><p>Leve o seu material até o ponto de coleta</p></div>
+=======
+    <div class="passo"><span class="passo__icone">🔍</span><h4>Escolha a categoria</h4><p>Selecione o tipo de material que deseja descartar</p></div>
+    <span class="passo__seta">›</span>
+    <div class="passo"><span class="passo__icone">📍</span><h4>Informe a localização</h4><p>Use sua localização atual ou o CEP</p></div>
+    <span class="passo__seta">›</span>
+    <div class="passo"><span class="passo__icone">☰</span><h4>Veja pontos próximos</h4><p>Confira os pontos de coleta mais próximos de você</p></div>
+    <span class="passo__seta">›</span>
+    <div class="passo"><span class="passo__icone">✔</span><h4>Descarte correto</h4><p>Leve o seu material até o ponto de coleta</p></div>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
   </div>
 </section>
 
@@ -48,19 +66,31 @@
 <section class="por-que-descartar">
   <h2 class="titulo-central">Por que descartar corretamente?</h2>
   <div class="por-que-descartar__grade">
+<<<<<<< HEAD
     {% icone 'globe' 'por-que-descartar__icone' %}
+=======
+    <span class="por-que-descartar__icone">🌍</span>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
     <p>O descarte incorreto de resíduos contamina o solo, a água e o ar, além de colocar
        em risco a saúde humana e animal. Descartar cada material no lugar certo é um
        passo simples que faz parte de um consumo mais consciente e sustentável.</p>
     <div class="por-que-descartar__icones">
+<<<<<<< HEAD
       {% icone 'leaf' 'icone--grande' %}
       {% icone 'recycle' 'icone--grande' %}
+=======
+      <span>🌱</span>
+      <span>♻</span>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
     </div>
   </div>
   <p><a class="botao botao--claro" href="{% url 'informativo:cuidados' %}">Saiba mais</a></p>
 </section>
 {% endblock %}
+<<<<<<< HEAD
 {% block scripts %}
 <script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
 <script src="{% static 'js/mapa_inicio.js' %}"></script>
 {% endblock %}
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b

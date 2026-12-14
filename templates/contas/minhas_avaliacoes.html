@@ -5,6 +5,7 @@
   {% include "contas/_sidebar_perfil.html" with ativo="minhas_avaliacoes" %}
   <div>
     <h1>Minhas avaliações</h1>
+<<<<<<< HEAD
     <p class="texto-suave">Veja as avaliações que você fez. Para alterar uma, abra o ponto de coleta.</p>
     <div class="lista-pontos">
       {% for a in avaliacoes %}
@@ -25,6 +26,25 @@
         </div>
       {% endfor %}
     </div>
+=======
+    <p class="texto-suave">Veja, edite ou remova avaliações feitas</p>
+    <div class="lista-pontos">
+      {% for i in "123" %}
+        <div class="linha-ponto">
+          <div class="linha-ponto__imagem" aria-hidden="true"></div>
+          <div class="linha-ponto__info">
+            <strong>Nome do local</strong>
+            <span>Endereço</span>
+            <span class="texto-suave">Categoria</span>
+          </div>
+          <div class="linha-ponto__estrelas">★★★★★</div>
+          <button type="button" class="botao botao--secundario" disabled>Editar</button>
+          <button type="button" class="botao botao--perigo" disabled>Excluir</button>
+        </div>
+      {% endfor %}
+    </div>
+    <p class="aviso aviso--previa">Prévia visual — suas avaliações reais aparecerão aqui em breve.</p>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
   </div>
 </div>
 {% endblock %}

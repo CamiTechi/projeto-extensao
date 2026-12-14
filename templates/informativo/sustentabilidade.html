@@ -1,9 +1,14 @@
 {% extends "base.html" %}
+<<<<<<< HEAD
 {% load icones %}{% load static %}
 {% block titulo %}Sustentabilidade{% endblock %}
 {% block conteudo %}
 <img class="ilustracao" src="{% static 'img/ciclo.svg' %}" alt="Ilustração do ciclo da reciclagem" width="400" height="300">
 
+=======
+{% block titulo %}Sustentabilidade{% endblock %}
+{% block conteudo %}
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 <div class="duas-colunas">
   <div>
     <h1 class="titulo-central">Sustentabilidade</h1>
@@ -12,6 +17,7 @@
        resíduos é uma das formas mais simples de colocar esse conceito em prática no
        dia a dia.</p>
 
+<<<<<<< HEAD
     <div class="cartao cartao--pilares">
     <h2 class="subtitulo" style="margin-top:0;">Pilares da sustentabilidade</h2>
     <div class="grade-3">
@@ -19,12 +25,23 @@
       <div class="cartao"><h3>{% icone 'users' 'icone--texto' %} Social</h3><p>Qualidade de vida e acesso igualitário à informação e a um ambiente saudável.</p></div>
       <div class="cartao"><h3>{% icone 'trending' 'icone--texto' %} Econômico</h3><p>Uso consciente de recursos, gerando valor sem esgotar o que é finito.</p></div>
     </div>
+=======
+    <h2 class="subtitulo">Pilares da sustentabilidade</h2>
+    <div class="grade-3">
+      <div class="cartao"><h3>🌿 Ambiental</h3><p>Preservação dos recursos naturais e redução da poluição e do desperdício.</p></div>
+      <div class="cartao"><h3>👥 Social</h3><p>Qualidade de vida e acesso igualitário à informação e a um ambiente saudável.</p></div>
+      <div class="cartao"><h3>📈 Econômico</h3><p>Uso consciente de recursos, gerando valor sem esgotar o que é finito.</p></div>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
     </div>
   </div>
 
   <aside class="painel-lateral">
     <h3>Você sabia?</h3>
+<<<<<<< HEAD
     <p>O alumínio pode ser reciclado muitas vezes sem perder qualidade, economizando
+=======
+    <p>O alumínio pode ser reciclado infinitas vezes sem perder qualidade, economizando
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
        até 95% da energia usada para produzi-lo a partir da matéria-prima.</p>
     <p>Reciclar uma tonelada de vidro evita a extração de mais de uma tonelada de areia
        e outras matérias-primas naturais.</p>
@@ -42,6 +59,7 @@
   </div>
 </section>
 
+<<<<<<< HEAD
 <section>
   <h2 class="titulo-central">Os 5 Rs</h2>
   <div class="grade-5">
@@ -61,10 +79,15 @@
 
 <section class="faixa-cta">
   {% icone 'globe' 'faixa-cta__icone' %}
+=======
+<section class="faixa-cta">
+  <span class="faixa-cta__icone">🌍</span>
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
   <p>Fazer a sua parte começa com o próximo item que você for descartar.</p>
   <a class="botao botao--claro" href="{% url 'busca:mapa' %}">Encontrar ponto de coleta</a>
 </section>
 {% endblock %}
+<<<<<<< HEAD
 {% block scripts %}
 <script>
 (function () {
@@ -84,3 +107,5 @@
 })();
 </script>
 {% endblock %}
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b

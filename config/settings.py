@@ -10,7 +10,10 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+<<<<<<< HEAD
 import os
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -28,9 +31,12 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+<<<<<<< HEAD
 # O OpenStreetMap bloqueia o mapa se o navegador não enviar o Referer.
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
+=======
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
 
 # Application definition
 
@@ -138,6 +144,7 @@ MAILERS = {
 
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
+<<<<<<< HEAD
 # Fotos de perfil enviadas pelos usuários (em desenvolvimento servidas pelo próprio Django).
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -187,3 +194,8 @@ if os.environ.get("EMAIL_HOST"):
 DEFAULT_FROM_EMAIL = os.environ.get(
     "DEFAULT_FROM_EMAIL", "DescarteAqui <nao-responda@descarteaqui.local>"
 )
+=======
+LOGIN_URL = 'contas:login'
+LOGIN_REDIRECT_URL = 'core:home'
+LOGOUT_REDIRECT_URL = 'core:home'
+>>>>>>> a20cde739fef6eee3d649041c4028ed4b16cc23b
